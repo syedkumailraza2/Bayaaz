@@ -68,12 +68,12 @@ Each subproject has its own README with deeper detail.
 
 ## Production setup
 
-| Piece | Host | Address |
-| --- | --- | --- |
-| API (`server/`) | Render | `https://api.mybayaaz.com` (custom domain → the Render service) |
-| Speech-to-text (`whisper-service/`) | Oracle Cloud (Always Free ARM VM) | `https://stt.mybayaaz.com`; set `STT_URL` + `STT_TOKEN` on the API. See [`whisper-service/deploy/oracle/README.md`](whisper-service/deploy/oracle/README.md) |
-| Website + admin panel (`landing/`) | Vercel | `https://www.mybayaaz.com` |
-| Media | Cloudflare R2 | `R2_*` env vars on the API |
+| Piece | Host |
+| --- | --- |
+| API (`server/`) | Render |
+| Speech-to-text (`whisper-service/`) | Oracle Cloud (Always Free ARM VM) |
+| Website + admin panel (`landing/`) | Vercel |
+| Media | Cloudflare R2 |
 
 The app talks to `https://api.mybayaaz.com` (see `client/lib/config/app_config.dart`), so the API can move to a new Render service or host by repointing the `api` DNS record — no app release needed. DNS for mybayaaz.com is managed at **Hostinger** (hPanel → Domains → DNS records): `api` CNAME → `bayaaz-r9oe.onrender.com`; `www`/apex → Vercel.
 
