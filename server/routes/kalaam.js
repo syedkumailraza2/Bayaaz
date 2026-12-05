@@ -37,6 +37,21 @@ const tryAuth = (req) => {
   }
 };
 
+// Anonymous visitors (the website without an account) send a random
+// per-browser id so their like/read counts once. Signed-in requests may send
+// it too, so a like made before signing in isn't counted twice.
+const DEVICE_ID_RE = /^[A-Za-z0-9-]{16,64}$/;
+const deviceIdOf = (req) => {
+  const id = req.headers['x-device-id'];
+  return typeof id === 'string' && DEVICE_ID_RE.test(id) ? id : null;
+};
+
+// Total likes = signed-in likes + anonymous device likes.
+const likesTotal = async (kalaamId) => {
+  const k = await Kalaam.findById(kalaamId).select('likes anonLikesCount').lean();
+  return k ? (k.likes?.length || 0) + (k.anonLikesCount || 0) : null;
+};
+
 // Single User.findById to materialise the requester's saved set so list and
 // detail responses can compute `savedByMe` for every item without a per-item
 // query. Returns null when no user is signed in.
@@ -182,17 +197,18 @@ const personLinks = (refs) => (refs || []).map((p) => ({ name: p.name, slug: p.s
 router.get('/stats', async (req, res) => {
   try {
     const Session = require('../model/Session');
+    // Poets / reciters = distinct People on public kalaams (not app users).
     const [kalaams, poets, reciters, majalis] = await Promise.all([
       Kalaam.countDocuments({ isPublic: true }),
-      Kalaam.distinct('poet', { isPublic: true }),
-      User.estimatedDocumentCount(),
+      Kalaam.distinct('shayars.person', { isPublic: true }),
+      Kalaam.distinct('reciters.person', { isPublic: true }),
       Session.estimatedDocumentCount(),
     ]);
     res.set('Cache-Control', 'public, max-age=300');
     res.json({
       kalaams,
-      poets: poets.filter((p) => p && p.trim()).length,
-      reciters,
+      poets: poets.length,
+      reciters: reciters.length,
       majalis,
     });
   } catch (err) {
@@ -283,67 +299,93 @@ router.post('/:id/save', auth, async (req, res) => {
   }
 });
 
-// POST /api/kalaams/:id/like — toggle like (auth required)
-// Returns { liked: bool, likesCount: int } for cheap optimistic UI.
-router.post('/:id/like', auth, async (req, res) => {
+// POST /api/kalaams/:id/like — toggle like. Works with or without an
+// account: signed-in likes are keyed by user id, anonymous ones by the
+// X-Device-Id header (one like per browser). Returns { liked, likesCount }.
+router.post('/:id/like', async (req, res) => {
   try {
-    const kalaam = await Kalaam.findById(req.params.id);
+    const uid = tryAuth(req);
+    const deviceId = deviceIdOf(req);
+    if (!uid && !deviceId) {
+      return res.status(400).json({ message: 'Sign in or send an X-Device-Id header to like.' });
+    }
+    const kalaam = await Kalaam.findById(req.params.id).select('likes +anonLikes').lean();
     if (!kalaam) return res.status(404).json({ message: 'Not found' });
 
-    const uid = req.user.id;
-    const idx = kalaam.likes.findIndex(x => x.toString() === uid);
+    const byUser = !!uid && kalaam.likes.some(x => x.toString() === uid);
+    const byDevice = !!deviceId && (kalaam.anonLikes || []).includes(deviceId);
+    const _id = kalaam._id;
     let liked;
-    if (idx === -1) {
-      kalaam.likes.push(uid);
+    if (byUser || byDevice) {
+      // Unlike — clear both, so a like made before signing in goes away too.
+      if (byUser) await Kalaam.updateOne({ _id }, { $pull: { likes: uid } });
+      if (byDevice) {
+        await Kalaam.updateOne(
+          { _id, anonLikes: deviceId },
+          { $pull: { anonLikes: deviceId }, $inc: { anonLikesCount: -1 } },
+        );
+      }
+      liked = false;
+    } else if (uid) {
+      await Kalaam.updateOne({ _id }, { $addToSet: { likes: uid } });
       liked = true;
     } else {
-      kalaam.likes.splice(idx, 1);
-      liked = false;
+      // Conditional push keeps the counter exact under double taps.
+      await Kalaam.updateOne(
+        { _id, anonLikes: { $ne: deviceId } },
+        { $push: { anonLikes: deviceId }, $inc: { anonLikesCount: 1 } },
+      );
+      liked = true;
     }
-    await kalaam.save();
-    const likesCount = kalaam.likes.length;
-    emitKalaamEngagement(req, kalaam._id, { likesCount });
+    const likesCount = await likesTotal(_id);
+    emitKalaamEngagement(req, _id, { likesCount });
     res.json({ liked, likesCount });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
 });
 
-// POST /api/kalaams/:id/view — increment the read counter, but only once
-// per authenticated user. Anonymous viewers see the current count without
-// bumping (no abuse-proof way to identify them). The atomic $addToSet +
-// conditional $inc keeps two concurrent views from the same user racing
-// into a double bump.
+// POST /api/kalaams/:id/view — count a read once per reader: per user when
+// signed in, per browser (X-Device-Id) otherwise. A browser that read it
+// anonymously and then signs in isn't counted again. Returns { reads }.
 router.post('/:id/view', async (req, res) => {
   try {
     const userId = tryAuth(req);
-    if (!userId) {
-      // No auth — return the current count without touching it.
+    const deviceId = deviceIdOf(req);
+    if (!userId && !deviceId) {
+      // Nothing to dedupe on — return the current count without touching it.
       const k = await Kalaam.findById(req.params.id).select('reads');
       if (!k) return res.status(404).json({ message: 'Not found' });
       return res.json({ reads: k.reads || 0 });
     }
 
-    // Atomically: add userId to readers (no-op if already present) AND
-    // increment reads only when the user wasn't already a reader. Mongo
-    // can't express that in a single `update` op, so we do a two-step
-    // check-and-bump under the assumption that the readers set is the
-    // source of truth.
-    const before = await Kalaam.findOneAndUpdate(
-      { _id: req.params.id, readers: { $ne: userId } },
-      { $addToSet: { readers: userId }, $inc: { reads: 1 } },
+    const notYet = {};
+    const add = {};
+    if (userId) {
+      notYet.readers = { $ne: userId };
+      add.readers = userId;
+    }
+    if (deviceId) {
+      notYet.anonReaders = { $ne: deviceId };
+      add.anonReaders = deviceId;
+    }
+    // Atomic: only bumps when this user/browser hasn't read it before.
+    const bumped = await Kalaam.findOneAndUpdate(
+      { _id: req.params.id, ...notYet },
+      { $addToSet: add, $inc: { reads: 1 } },
       { new: true, select: 'reads' },
     );
-
-    if (before) {
-      // First-time view for this user — broadcast the new count to anyone
-      // watching the detail screen.
-      emitKalaamEngagement(req, before._id, { reads: before.reads });
-      return res.json({ reads: before.reads });
+    if (bumped) {
+      emitKalaamEngagement(req, bumped._id, { reads: bumped.reads });
+      return res.json({ reads: bumped.reads });
     }
 
-    // Either the kalaam doesn't exist or the user has already viewed it.
-    const existing = await Kalaam.findById(req.params.id).select('reads');
+    // Already counted: remember the other key too (e.g. now signed in).
+    const existing = await Kalaam.findByIdAndUpdate(
+      req.params.id,
+      { $addToSet: add },
+      { new: true, select: 'reads' },
+    );
     if (!existing) return res.status(404).json({ message: 'Not found' });
     return res.json({ reads: existing.reads || 0 });
   } catch (err) {
@@ -398,7 +440,12 @@ router.get('/:id', async (req, res) => {
     }
 
     const savedSet = await loadSavedSet(userId);
-    res.json(fmt(kalaam, userId, savedSet));
+    const out = fmt(kalaam, userId, savedSet);
+    const deviceId = deviceIdOf(req);
+    if (!out.likedByMe && deviceId) {
+      out.likedByMe = !!(await Kalaam.exists({ _id: kalaam._id, anonLikes: deviceId }));
+    }
+    res.json(out);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

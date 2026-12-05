@@ -1,0 +1,113 @@
+{
+  "minLyricLines": 8,
+  "knownReciters": [
+    "Nadeem Sarwar",
+    "Syed Nadeem Raza Sarwar",
+    "Mir Hasan Mir",
+    "Farhan Ali Waris",
+    "Ali Shanawar",
+    "Ali Jee",
+    "Mesum Abbas",
+    "Shadman Raza",
+    "Hasan Sadiq",
+    "Irfan Haider",
+    "Shahid Baltistani",
+    "Ameer Hasan Aamir",
+    "Zeeshan Haider",
+    "Raza Abbas Shah",
+    "Ali Safdar",
+    "Ali Raza Haidri",
+    "Haider Sherazi",
+    "Hashim Sisters",
+    "Waseem Abbas Baloch",
+    "Syed Raza Abbas Zaidi",
+    "Sachay Bhai",
+    "Nasir Jahan",
+    "Syed Nasir Jahan",
+    "Rehan Azmi",
+    "Shahid Naqvi",
+    "Ali Hamza",
+    "Zuhair Abbas",
+    "Mohsin Naqvi",
+    "Akhtar Hussain Akhtar",
+    "Basim Al Karbalai",
+    "Hussain Kazmi",
+    "Taqi Hamid",
+    "Mazhar Abidi",
+    "Syed Ali Deep Rizvi"
+  ],
+  "sources": [
+    {
+      "id": "nohawriteups",
+      "type": "wordpress",
+      "url": "https://www.nohawriteups.org",
+      "defaultCategory": "nauha",
+      "note": "~5,000 posts, many video-only (YouTube description, no verses) → kalaams-no-lyrics.csv. Its host shows a bot check to automated clients at times; the scraper then skips it for that run."
+    },
+    {
+      "id": "voiceofkarbala",
+      "type": "blogger",
+      "url": "https://voiceofkarbalaemualla.blogspot.com",
+      "defaultCategory": "nauha",
+      "note": "~300 posts, mostly Roman Urdu lyrics."
+    },
+    {
+      "id": "nohaylyrics-netlify",
+      "type": "html",
+      "url": "https://nohaylyrics.netlify.app",
+      "seeds": [
+        "https://nohaylyrics.netlify.app/",
+        "https://nohaylyrics.netlify.app/nohay",
+        "https://nohaylyrics.netlify.app/marsiya",
+        "https://nohaylyrics.netlify.app/manqabat"
+      ],
+      "include": "^https://nohaylyrics\\.netlify\\.app/(nohay|marsiya|manqabat)/[a-z0-9-]+$",
+      "lyricsSelectors": {
+        "roman": "#roman-lyrics .roman-text",
+        "urdu": "#urdu-lyrics .urdu-text",
+        "hindi": "#hindi-lyrics .hindi-text"
+      },
+      "note": "Only a couple of dozen real pages; its lyricist field often just repeats the reciter (flagged for review)."
+    },
+    {
+      "id": "youtube",
+      "type": "youtube",
+      "enabled": true,
+      "maxVideos": 400,
+      "note": "Needs YOUTUBE_API_KEY. Handles below were checked to exist on 2026-11-17, but confirm each is the reciter's own channel before relying on it. `reciter` overrides the channel name.",
+      "channels": [
+        {
+          "channel": "@NadeemSarwar",
+          "reciter": "Nadeem Sarwar"
+        },
+        {
+          "channel": "@MirHasanMir",
+          "reciter": "Mir Hasan Mir"
+        },
+        {
+          "channel": "@syedfarhanaliwaris",
+          "reciter": "Farhan Ali Waris"
+        },
+        {
+          "channel": "@AliShanawar",
+          "reciter": "Ali Shanawar"
+        },
+        {
+          "channel": "@IrfanHaiderOfficial",
+          "reciter": "Irfan Haider"
+        }
+      ]
+    },
+    {
+      "id": "lyricsraag",
+      "type": "html",
+      "enabled": false,
+      "url": "https://lyricsraag.com",
+      "sitemaps": [
+        "https://lyricsraag.com/sitemap_index.xml"
+      ],
+      "include": "(noha|nauha|nohay|manqabat|marsiya)",
+      "note": "Disabled: its robots.txt blocks content-harvesting bots (CCBot, GPTBot, ClaudeBot…). Only enable with the site owner's permission."
+    }
+  ]
+}

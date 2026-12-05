@@ -51,6 +51,13 @@ const kalaamSchema = new mongoose.Schema({
   // kalaam, instead of incrementing on every detail-screen open.
   readers: { type: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }], default: [] },
   reads: { type: Number, default: 0, min: 0 },
+  // Likes and reads from visitors without an account (the website), keyed by
+  // a random per-browser device id so each browser counts once. Not loaded
+  // by default (they can grow); `anonLikesCount` is the running total that
+  // feeds `likesCount` everywhere.
+  anonLikes: { type: [String], default: [], select: false },
+  anonLikesCount: { type: Number, default: 0, min: 0 },
+  anonReaders: { type: [String], default: [], select: false },
   // Denormalised count of users who have this kalaam in their savedKalaams.
   // Save authority still lives on User.savedKalaams (so per-user listing is
   // a single doc read); this mirror lets feed/detail payloads expose the
@@ -80,7 +87,8 @@ kalaamSchema.statics.formatForClient = function (
     ? kalaamDoc.toObject({ virtuals: false })
     : { ...kalaamDoc };
   const likes = Array.isArray(obj.likes) ? obj.likes : [];
-  obj.likesCount = likes.length;
+  // Signed-in likes + anonymous (device) likes.
+  obj.likesCount = likes.length + (obj.anonLikesCount || 0);
   obj.likedByMe = !!currentUserId &&
     likes.some(uid => uid && uid.toString() === currentUserId.toString());
   delete obj.likes;
@@ -89,6 +97,9 @@ kalaamSchema.statics.formatForClient = function (
   // `readers` can grow unbounded — clients only need the aggregate count
   // (already exposed via `reads`), so strip it from the payload.
   delete obj.readers;
+  delete obj.anonLikes;
+  delete obj.anonReaders;
+  delete obj.anonLikesCount;
   return obj;
 };
 
