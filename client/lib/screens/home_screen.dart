@@ -10,6 +10,8 @@ import '../providers/group_provider.dart';
 import '../providers/theme_provider.dart';
 import '../models/kalaam_model.dart';
 import '../widgets/beta_pill.dart';
+import '../widgets/login_prompt.dart';
+import 'explore_screen.dart';
 import '../widgets/server_url_dialog.dart';
 import 'groups_screen.dart';
 
@@ -87,7 +89,10 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<KalaamProvider>().loadFeed();
-      context.read<KalaamProvider>().loadSavedKalaams();
+      // Saved kalaams belong to an account; guests have none.
+      if (context.read<AuthProvider>().isLoggedIn) {
+        context.read<KalaamProvider>().loadSavedKalaams();
+      }
     });
   }
 
@@ -98,11 +103,11 @@ class _HomeScreenState extends State<HomeScreen> {
     // notifyListeners in the same frame causes "wrong build scope" assertion.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      if (index == 1) {
-        context.read<KalaamProvider>().loadMyKalaams();
+      final signedIn = context.read<AuthProvider>().isLoggedIn;
+      if (index == 2 && signedIn) {
         context.read<KalaamProvider>().loadSavedKalaams();
       }
-      if (index == 2) {
+      if (index == 3 && signedIn) {
         context.read<GroupProvider>().loadGroups();
       }
     });
@@ -113,6 +118,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final palette = _Palette.of(context);
     final tabs = <Widget>[
       _FeedTab(onAvatarTap: _showProfileSheet),
+      const ExploreScreen(),
       _MyBayaazTab(onAvatarTap: _showProfileSheet),
       const GroupsScreen(),
     ];
@@ -158,10 +164,6 @@ class _HomeScreenState extends State<HomeScreen> {
             child: _HomeNavBar(
               currentIndex: _currentIndex,
               onTap: _onNavTap,
-              // Only admins can add kalaams (server enforces it too).
-              onCreate: context.watch<AuthProvider>().isAdmin
-                  ? () => Navigator.pushNamed(context, '/add')
-                  : null,
             ),
           ),
         ],
@@ -170,6 +172,16 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _showProfileSheet() {
+    // Guests have no profile yet: offer to sign in instead.
+    if (!requireAccount(
+      context,
+      title: 'Sign in to BAYAAZ',
+      message:
+          'Create a free account to save kalaams, join groups and keep your bayaaz on every device.',
+      icon: Icons.person_rounded,
+    )) {
+      return;
+    }
     final isDark = Theme.of(context).brightness == Brightness.dark;
     showModalBottomSheet(
       context: context,
@@ -919,9 +931,18 @@ class _FeedKalaamCard extends StatelessWidget {
                               ),
                               const SizedBox(width: 14),
                               GestureDetector(
-                                onTap: () => context
-                                    .read<KalaamProvider>()
-                                    .toggleSave(kalaam.id),
+                                onTap: () {
+                                  if (requireAccount(
+                                    context,
+                                    title: 'Sign in to save',
+                                    message:
+                                        'Saved kalaams go to your Saved list, sync with the website, and stay readable offline.',
+                                  )) {
+                                    context
+                                        .read<KalaamProvider>()
+                                        .toggleSave(kalaam.id);
+                                  }
+                                },
                                 behavior: HitTestBehavior.opaque,
                                 child: _ActionLabel(
                                   icon: isSaved
@@ -1036,19 +1057,15 @@ class _CategoryGlyph {
 class _HomeNavBar extends StatelessWidget {
   final int currentIndex;
   final void Function(int) onTap;
-  /// Null hides the create pill (non-admin users).
-  final VoidCallback? onCreate;
 
   const _HomeNavBar({
     required this.currentIndex,
     required this.onTap,
-    this.onCreate,
   });
 
   @override
   Widget build(BuildContext context) {
     final palette = _Palette.of(context);
-    final onCreate = this.onCreate;
 
     return Row(
       children: [
@@ -1073,52 +1090,27 @@ class _HomeNavBar extends StatelessWidget {
                   onTap: () => onTap(0),
                 ),
                 _NavItem(
-                  icon: Icons.menu_book_rounded,
-                  label: 'My Byaaz',
+                  icon: Icons.explore_rounded,
+                  label: 'Explore',
                   selected: currentIndex == 1,
                   onTap: () => onTap(1),
                 ),
                 _NavItem(
-                  icon: Icons.group_rounded,
-                  label: 'Group',
+                  icon: Icons.bookmark_rounded,
+                  label: 'Saved',
                   selected: currentIndex == 2,
                   onTap: () => onTap(2),
                 ),
-              ],
-            ),
-          ),
-        ),
-        if (onCreate != null) ...[
-        const SizedBox(width: 11),
-        _PressableScale(
-          onTap: onCreate,
-          child: Container(
-            height: 57,
-            width: 125,
-            decoration: BoxDecoration(
-              color: palette.createCtaBg,
-              borderRadius: BorderRadius.circular(48),
-              boxShadow: palette.pillShadow,
-            ),
-            child: const Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.edit_note_rounded, size: 22, color: Colors.white),
-                SizedBox(height: 2),
-                Text(
-                  'Create New Kalaam',
-                  style: TextStyle(
-                    fontSize: 10,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w500,
-                    letterSpacing: -0.4,
-                  ),
+                _NavItem(
+                  icon: Icons.group_rounded,
+                  label: 'Group',
+                  selected: currentIndex == 3,
+                  onTap: () => onTap(3),
                 ),
               ],
             ),
           ),
         ),
-        ],
       ],
     );
   }
@@ -1217,7 +1209,6 @@ class _MyBayaazTabState extends State<_MyBayaazTab>
   late final AnimationController _enter;
   final TextEditingController _searchCtrl = TextEditingController();
   String _query = '';
-  int _tab = 0; // 0 = Created, 1 = Saved
 
   @override
   void initState() {
@@ -1248,7 +1239,8 @@ class _MyBayaazTabState extends State<_MyBayaazTab>
   @override
   Widget build(BuildContext context) {
     final palette = _Palette.of(context);
-    final user = context.watch<AuthProvider>().user;
+    final auth = context.watch<AuthProvider>();
+    final user = auth.user;
     final provider = context.watch<KalaamProvider>();
 
     return SafeArea(
@@ -1261,7 +1253,7 @@ class _MyBayaazTabState extends State<_MyBayaazTab>
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
               child: Text(
-                'My Bayaaz',
+                'Saved',
                 style: TextStyle(
                   fontSize: 24,
                   color: palette.textPrimary,
@@ -1279,8 +1271,9 @@ class _MyBayaazTabState extends State<_MyBayaazTab>
                   ? user!.name[0].toUpperCase()
                   : '?',
               onTapRefresh: () {
-                context.read<KalaamProvider>().loadMyKalaams();
-                context.read<KalaamProvider>().loadSavedKalaams();
+                if (auth.isLoggedIn) {
+                  context.read<KalaamProvider>().loadSavedKalaams();
+                }
               },
               onTapAvatar: widget.onAvatarTap,
               onTapServerUrl: () async {
@@ -1288,101 +1281,13 @@ class _MyBayaazTabState extends State<_MyBayaazTab>
               },
               serverUrlActive: AppConfig.isOverridden,
             ),
-            const SizedBox(height: 18),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
-                children: [
-                  _MyTabPill(
-                    icon: Icons.edit_note_rounded,
-                    label: 'My Created Kallams',
-                    selected: _tab == 0,
-                    onTap: () => setState(() => _tab = 0),
-                  ),
-                  const SizedBox(width: 10),
-                  _MyTabPill(
-                    icon: Icons.bookmark_outline_rounded,
-                    label: 'My Saved Kalaams',
-                    selected: _tab == 1,
-                    onTap: () => setState(() => _tab = 1),
-                  ),
-                ],
-              ),
-            ),
             const SizedBox(height: 14),
             Expanded(
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 220),
-                child: _tab == 0
-                    ? _MyKalaamsList(
-                        key: const ValueKey('created'),
-                        provider: provider,
-                        query: _query,
-                      )
-                    : _SavedKalaamsList(
-                        key: const ValueKey('saved'),
-                        provider: provider,
-                        query: _query,
-                      ),
-              ),
+              child: auth.isLoggedIn
+                  ? _SavedKalaamsList(provider: provider, query: _query)
+                  : const _GuestSavedState(),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _MyTabPill extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-  const _MyTabPill({
-    required this.icon,
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = _Palette.of(context);
-    return Expanded(
-      child: GestureDetector(
-        onTap: onTap,
-        behavior: HitTestBehavior.opaque,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 220),
-          curve: Curves.easeOut,
-          height: 38,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          decoration: BoxDecoration(
-            color: selected ? palette.chipSelectedBg : palette.chipBg,
-            borderRadius: BorderRadius.circular(40),
-          ),
-          alignment: Alignment.center,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon,
-                  size: 16,
-                  color: selected ? Colors.white : palette.textMuted),
-              const SizedBox(width: 6),
-              Flexible(
-                child: Text(
-                  label,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: selected ? Colors.white : palette.textMuted,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: -0.4,
-                  ),
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );
@@ -1405,93 +1310,53 @@ List<KalaamModel> _filterByQuery(List<KalaamModel> items, String query) {
   }).toList();
 }
 
-class _MyKalaamsList extends StatelessWidget {
-  final KalaamProvider provider;
-  final String query;
-  const _MyKalaamsList({
-    super.key,
-    required this.provider,
-    required this.query,
-  });
+/// Saved tab for guests: saving needs an account.
+class _GuestSavedState extends StatelessWidget {
+  const _GuestSavedState();
 
   @override
   Widget build(BuildContext context) {
     final palette = _Palette.of(context);
-    if (provider.myLoading && provider.myKalaams.isEmpty) {
-      return Center(
-          child: CircularProgressIndicator(color: palette.chipSelectedBg));
-    }
-    if (provider.myError != null && provider.myKalaams.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.all(24),
-        child: Center(child: _ErrorRow(message: provider.myError!)),
-      );
-    }
-    if (provider.myKalaams.isEmpty) {
-      final isAdmin = context.watch<AuthProvider>().isAdmin;
-      return Padding(
-        padding: const EdgeInsets.all(24),
-        child: Center(
-          child: _EmptyRow(
-            message: isAdmin
-                ? 'No kalaams yet. Tap Create to add one.'
-                : 'You haven\'t added any kalaams.',
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(32, 24, 32, 140),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.bookmark_border_rounded, size: 48, color: palette.textMuted),
+          const SizedBox(height: 14),
+          Text(
+            'Save kalaams to read anytime',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+              color: palette.textPrimary,
+            ),
           ),
-        ),
-      );
-    }
-    final items = _filterByQuery(provider.myKalaams, query);
-    if (items.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.all(24),
-        child: Center(
-          child: _EmptyRow(message: 'No matches for "$query".'),
-        ),
-      );
-    }
-    return ListView.builder(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 140),
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      itemCount: items.length,
-      itemBuilder: (ctx, i) {
-        final kalaam = items[i];
-        return _SlideFadeIn(
-          delay: Duration(milliseconds: 40 * i),
-          child: _MyBayaazCard(
-            kalaam: kalaam,
-            showActions: true,
-            onEdit: () =>
-                Navigator.pushNamed(context, '/edit', arguments: kalaam),
-            onDelete: () async {
-              final confirmed = await showDialog<bool>(
-                context: context,
-                builder: (_) {
-                  final p = _Palette.of(context);
-                  return AlertDialog(
-                    backgroundColor: p.cardBg,
-                    title: Text('Delete Kalaam',
-                        style: TextStyle(color: p.textPrimary)),
-                    content: Text('Are you sure?',
-                        style: TextStyle(color: p.textBody)),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(context, false),
-                          child: const Text('Cancel')),
-                      TextButton(
-                          onPressed: () => Navigator.pop(context, true),
-                          child: const Text('Delete',
-                              style: TextStyle(color: Colors.red))),
-                    ],
-                  );
-                },
-              );
-              if (confirmed == true && context.mounted) {
-                context.read<KalaamProvider>().deleteKalaam(kalaam.id);
-              }
-            },
+          const SizedBox(height: 6),
+          Text(
+            'Sign in to keep a Saved list that syncs with the website and works offline.',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 13, height: 1.4, color: palette.textSecondary),
           ),
-        );
-      },
+          const SizedBox(height: 18),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: palette.chipSelectedBg,
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            ),
+            onPressed: () => showLoginPrompt(
+              context,
+              title: 'Sign in to save',
+              message:
+                  'Saved kalaams go to your Saved list, sync with the website, and stay readable offline.',
+            ),
+            child: const Text('Sign in'),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -1500,7 +1365,6 @@ class _SavedKalaamsList extends StatelessWidget {
   final KalaamProvider provider;
   final String query;
   const _SavedKalaamsList({
-    super.key,
     required this.provider,
     required this.query,
   });
@@ -1550,21 +1414,12 @@ class _SavedKalaamsList extends StatelessWidget {
   }
 }
 
-// ─── My-Bayaaz card variant (Figma Pro-9) ───────────────────────────────────
-// Wider/taller than the feed card; shows stat counts and (when the user owns
-// the kalaam) edit & delete icons in the header row.
+// ─── Saved card (Figma Pro-9) ───────────────────────────────────────────────
+// Wider/taller than the feed card; shows stat counts.
 
 class _MyBayaazCard extends StatelessWidget {
   final KalaamModel kalaam;
-  final bool showActions;
-  final VoidCallback? onEdit;
-  final VoidCallback? onDelete;
-  const _MyBayaazCard({
-    required this.kalaam,
-    this.showActions = false,
-    this.onEdit,
-    this.onDelete,
-  });
+  const _MyBayaazCard({required this.kalaam});
 
   @override
   Widget build(BuildContext context) {
@@ -1643,23 +1498,6 @@ class _MyBayaazCard extends StatelessWidget {
                     letterSpacing: -0.4,
                   ),
                 ),
-                const Spacer(),
-                if (showActions) ...[
-                  if (onEdit != null)
-                    _IconButtonSmall(
-                      icon: Icons.edit_outlined,
-                      color: palette.textSecondary,
-                      onTap: onEdit!,
-                    ),
-                  if (onDelete != null) ...[
-                    const SizedBox(width: 8),
-                    _IconButtonSmall(
-                      icon: Icons.delete_outline,
-                      color: Colors.redAccent,
-                      onTap: onDelete!,
-                    ),
-                  ],
-                ],
               ],
             ),
             const SizedBox(height: 10),
@@ -1769,29 +1607,6 @@ class _MyBayaazCard extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _IconButtonSmall extends StatelessWidget {
-  final IconData icon;
-  final Color color;
-  final VoidCallback onTap;
-  const _IconButtonSmall({
-    required this.icon,
-    required this.color,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Padding(
-        padding: const EdgeInsets.all(2),
-        child: Icon(icon, size: 16, color: color),
       ),
     );
   }

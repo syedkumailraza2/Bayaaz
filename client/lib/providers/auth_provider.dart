@@ -7,6 +7,9 @@ import '../services/api_service.dart';
 
 class AuthProvider extends ChangeNotifier {
   UserModel? _user;
+  // Browsing without an account ("Continue as guest"). Guests can read, like
+  // and practise; saving and groups ask them to sign in (see LoginPrompt).
+  bool _guest = false;
   bool _loading = false;
   String? _error;
 
@@ -22,6 +25,18 @@ class AuthProvider extends ChangeNotifier {
   bool get loading => _loading;
   String? get error => _error;
   bool get isLoggedIn => _user != null;
+  bool get isGuest => _user == null && _guest;
+
+  /// Signed in, or chose to continue as a guest — either way, show the app.
+  bool get canEnterApp => isLoggedIn || isGuest;
+
+  Future<void> continueAsGuest() async {
+    _guest = true;
+    _error = null;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('guest', true);
+    notifyListeners();
+  }
   bool get isAdmin => _user?.isAdmin ?? false;
 
   /// Re-reads the profile from the server so role changes (e.g. being made
@@ -50,6 +65,9 @@ class AuthProvider extends ChangeNotifier {
     final userJson = prefs.getString('user');
     if (token != null && userJson != null) {
       _user = UserModel.fromJson(jsonDecode(userJson));
+      notifyListeners();
+    } else if (prefs.getBool('guest') == true) {
+      _guest = true;
       notifyListeners();
     }
   }
@@ -125,6 +143,8 @@ class AuthProvider extends ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('token', data['token']);
     await prefs.setString('user', jsonEncode(data['user']));
+    await prefs.remove('guest');
+    _guest = false;
     _user = UserModel.fromJson(data['user']);
   }
 
@@ -160,6 +180,8 @@ class AuthProvider extends ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove('token');
     await prefs.remove('user');
+    await prefs.remove('guest');
+    _guest = false;
     // Clear the cached Google session too, so re-login shows the picker.
     try {
       await _googleSignIn.signOut();

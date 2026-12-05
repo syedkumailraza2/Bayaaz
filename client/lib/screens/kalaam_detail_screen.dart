@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../config/app_config.dart';
 import '../models/kalaam_model.dart';
 import '../providers/auth_provider.dart';
+import '../widgets/login_prompt.dart';
 import '../providers/kalaam_provider.dart';
 
 // ─── Design tokens shared with home_screen.dart ─────────────────────────────
@@ -218,9 +219,18 @@ class _KalaamDetailScreenState extends State<KalaamDetailScreen>
                                     onLikeTap: () => context
                                         .read<KalaamProvider>()
                                         .toggleLike(liveKalaam.id),
-                                    onSaveTap: () => context
-                                        .read<KalaamProvider>()
-                                        .toggleSave(liveKalaam.id),
+                                    onSaveTap: () {
+                                      if (requireAccount(
+                                        context,
+                                        title: 'Sign in to save',
+                                        message:
+                                            'Saved kalaams go to your Saved list, sync with the website, and stay readable offline.',
+                                      )) {
+                                        context
+                                            .read<KalaamProvider>()
+                                            .toggleSave(liveKalaam.id);
+                                      }
+                                    },
                                     animateIn: t > 0.30,
                                   ),
                                 ),

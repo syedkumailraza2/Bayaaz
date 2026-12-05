@@ -259,7 +259,8 @@ class OfflineSyncService {
     await AnalyticsService.instance.drainPendingPracticeSessions();
     await _maybeSyncFeed();
     await _maybeSyncSaved();
-    await _maybeSyncMy();
+    // "My created kalaams" is no longer shown in the app (kalaams are added
+    // from the website's admin panel), so the my-cache isn't refreshed.
   }
 
   Future<void> _maybeSyncFeed() async {
@@ -287,18 +288,6 @@ class OfflineSyncService {
     try {
       final saved = await ApiService.getSavedKalaams();
       await replaceSavedCache(saved);
-    } catch (_) {
-      // best-effort
-    }
-  }
-
-  Future<void> _maybeSyncMy() async {
-    final stale = await isMyCacheStale();
-    final empty = await _db.myKalaamCaches.count() == 0;
-    if (!stale && !empty) return;
-    try {
-      final mine = await ApiService.getMyKalaams();
-      await replaceMyCache(mine);
     } catch (_) {
       // best-effort
     }

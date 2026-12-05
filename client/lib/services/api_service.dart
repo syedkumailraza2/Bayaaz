@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uuid/uuid.dart';
 import '../config/app_config.dart';
 import '../models/kalaam_model.dart';
 import '../models/user_model.dart';
@@ -19,11 +20,28 @@ class ApiService {
     return prefs.getString('token');
   }
 
+  static String? _deviceId;
+
+  /// Random id for this install, so likes and reads from guests (no account)
+  /// count once each — the server keys anonymous likes/reads on it. Kept
+  /// across sign-out: it identifies the device, not the person.
+  static Future<String> deviceId() async {
+    if (_deviceId != null) return _deviceId!;
+    final prefs = await SharedPreferences.getInstance();
+    var id = prefs.getString('device_id');
+    if (id == null) {
+      id = const Uuid().v4();
+      await prefs.setString('device_id', id);
+    }
+    return _deviceId = id;
+  }
+
   static Future<Map<String, String>> _authHeaders() async {
     final token = await _getToken();
     return {
       'Content-Type': 'application/json',
       'ngrok-skip-browser-warning': 'true',
+      'X-Device-Id': await deviceId(),
       if (token != null) 'Authorization': 'Bearer $token',
     };
   }
@@ -313,9 +331,8 @@ class ApiService {
   /// Increments the read counter for a kalaam. Fire-and-forget — caller
   /// should not block on the result. Returns `{ reads: int }` on success.
   ///
-  /// Must send the bearer token: the server only bumps the count on the
-  /// first view per authenticated user (Kalaam.readers gates the $inc), so
-  /// an anonymous call would never count.
+  /// Counts once per reader: per signed-in user (bearer token) or, for
+  /// guests, per device (X-Device-Id, sent by _authHeaders).
   static Future<Map<String, dynamic>> recordView(String id) async {
     final res = await http.post(
       Uri.parse('$kBaseUrl/kalaams/$id/view'),
@@ -367,6 +384,17 @@ class ApiService {
       return data.map((j) => KalaamModel.fromJson(j)).toList();
     }
     throw Exception('Failed to load saved kalaams');
+  }
+
+  /// Every public kalaam, lightweight (id, title, category, poet, shayars,
+  /// reciters) — the data behind Explore's category and people pages.
+  /// Returns the raw JSON list so callers can cache it as-is.
+  static Future<List<dynamic>> getKalaamIndex() async {
+    final res = await http
+        .get(Uri.parse('$kBaseUrl/kalaams/index'), headers: await _authHeaders())
+        .timeout(const Duration(seconds: 20));
+    if (res.statusCode == 200) return jsonDecode(res.body) as List<dynamic>;
+    throw Exception('Failed to load kalaams');
   }
 
   /// Latest copy of one kalaam (people, reference media, counters).

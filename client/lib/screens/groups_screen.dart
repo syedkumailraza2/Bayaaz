@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../providers/auth_provider.dart';
 import '../providers/group_provider.dart';
+import '../widgets/login_prompt.dart';
 import '../models/group_model.dart';
 
 // ─── Brand tokens ─────────────────────────────────────────────────────────────
@@ -44,11 +46,23 @@ class _GroupsScreenState extends State<GroupsScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) context.read<GroupProvider>().loadGroups();
+      // Groups belong to an account; guests see the sign-in invitation.
+      if (mounted && context.read<AuthProvider>().isLoggedIn) {
+        context.read<GroupProvider>().loadGroups();
+      }
     });
   }
 
   Future<void> _showCreateDialog() async {
+    if (!requireAccount(
+      context,
+      title: 'Sign in to create a group',
+      message:
+          'Groups let your anjuman follow the same kalaam together in a live majlis. Sign in or create a free account to start one.',
+      icon: Icons.groups_rounded,
+    )) {
+      return;
+    }
     final controller = TextEditingController();
     final confirmed = await showDialog<bool>(
       context: context,
@@ -117,6 +131,7 @@ class _GroupsScreenState extends State<GroupsScreen> {
   Widget build(BuildContext context) {
     final provider = context.watch<GroupProvider>();
     final palette = _Palette.of(context);
+    final signedIn = context.watch<AuthProvider>().isLoggedIn;
 
     return Scaffold(
       backgroundColor: palette.pageBg,
@@ -126,12 +141,16 @@ class _GroupsScreenState extends State<GroupsScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _GroupsHeader(
-              onRefresh: () => context.read<GroupProvider>().loadGroups(),
+              onRefresh: () {
+                if (signedIn) context.read<GroupProvider>().loadGroups();
+              },
               onCreate: _showCreateDialog,
             ),
             const SizedBox(height: 12),
             Expanded(
-              child: provider.loading
+              child: !signedIn
+                  ? _EmptyState(palette: palette, onCreate: _showCreateDialog, guest: true)
+                  : provider.loading
                   ? const Center(
                       child: CircularProgressIndicator(
                         color: _kTeal,
@@ -151,7 +170,7 @@ class _GroupsScreenState extends State<GroupsScreen> {
                           ),
                         )
                       : provider.groups.isEmpty
-                          ? _EmptyState(palette: palette)
+                          ? _EmptyState(palette: palette, onCreate: _showCreateDialog)
                           : ListView.builder(
                               padding:
                                   const EdgeInsets.fromLTRB(16, 4, 16, 140),
@@ -239,7 +258,9 @@ class _GroupsHeader extends StatelessWidget {
 
 class _EmptyState extends StatelessWidget {
   final _Palette palette;
-  const _EmptyState({required this.palette});
+  final VoidCallback onCreate;
+  final bool guest;
+  const _EmptyState({required this.palette, required this.onCreate, this.guest = false});
 
   @override
   Widget build(BuildContext context) {
@@ -268,10 +289,30 @@ class _EmptyState extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          Text(
-            'Tap + to create your first group.',
-            style: TextStyle(color: palette.textMuted, fontSize: 13),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 32),
+            child: Text(
+              guest
+                  ? 'Create a group to follow the same kalaam together in a live majlis.'
+                  : 'Tap + to create your first group.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: palette.textMuted, fontSize: 13),
+            ),
           ),
+          if (guest) ...[
+            const SizedBox(height: 18),
+            FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: _kTeal,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              ),
+              onPressed: onCreate,
+              icon: const Icon(Icons.add_rounded),
+              label: const Text('Create a group'),
+            ),
+          ],
         ],
       ),
     );

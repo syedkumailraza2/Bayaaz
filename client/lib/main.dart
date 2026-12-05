@@ -14,7 +14,6 @@ import 'providers/session_provider.dart';
 import 'providers/theme_provider.dart';
 import 'screens/login_screen.dart';
 import 'screens/home_screen.dart';
-import 'screens/add_kalaam_screen.dart';
 import 'screens/kalaam_detail_screen.dart';
 import 'screens/practice_mode_screen.dart';
 import 'screens/group_detail_screen.dart';
@@ -121,8 +120,6 @@ class BayaazApp extends StatelessWidget {
       routes: {
         '/login': (_) => const LoginScreen(),
         '/home': (_) => const HomeScreen(),
-        '/add': (_) => const AddKalaamScreen(),
-        '/edit': (_) => const AddKalaamScreen(),
         '/kalaam': (_) => const KalaamDetailScreen(),
         '/practice': (_) => const PracticeModeScreen(),
         '/group': (_) => const GroupDetailScreen(),
@@ -257,6 +254,8 @@ class _SplashRouterState extends State<_SplashRouter>
       if (auth.isLoggedIn) auth.refreshMe();
       if (auth.isLoggedIn && connectivity.isOnline && IsarService.instance.isOpen) {
         OfflineSyncService.instance.syncAll();
+      } else if (auth.isGuest && connectivity.isOnline) {
+        OfflineSyncService.instance.drainPendingEngagement();
       }
     }));
 
@@ -265,6 +264,9 @@ class _SplashRouterState extends State<_SplashRouter>
       if (online && auth.isLoggedIn && IsarService.instance.isOpen) {
         unawaited(OfflineSyncService.instance.syncAll());
         unawaited(OfflineSyncService.instance.drainPendingSessionOps());
+      } else if (online && auth.isGuest && IsarService.instance.isOpen) {
+        // Guests can like and read offline too; send those when back online.
+        unawaited(OfflineSyncService.instance.drainPendingEngagement());
       }
     });
 
@@ -279,7 +281,8 @@ class _SplashRouterState extends State<_SplashRouter>
     if (!mounted) return;
 
     // 7. Route to home or login.
-    Navigator.pushReplacementNamed(context, auth.isLoggedIn ? '/home' : '/login');
+    // Guests (no account) go straight in too.
+    Navigator.pushReplacementNamed(context, auth.canEnterApp ? '/home' : '/login');
 
     // 8. If we landed at home with a stashed invite token, redeem it now.
     if (auth.isLoggedIn) {

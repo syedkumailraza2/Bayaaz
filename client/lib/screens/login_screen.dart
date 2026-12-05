@@ -75,8 +75,28 @@ class _LoginScreenState extends State<LoginScreen>
     _passwordFocus.addListener(() => setState(() {}));
     _nameFocus.addListener(() => setState(() {}));
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _entry.forward();
+      if (!mounted) return;
+      // Opened from the "Sign in to …" popup: {'register': true} starts on
+      // the Sign Up tab.
+      final args = ModalRoute.of(context)?.settings.arguments;
+      if (args is Map && args['register'] == true) {
+        setState(() => _isRegister = true);
+      }
+      _entry.forward();
     });
+  }
+
+  /// Signed in: start the app fresh so every tab reloads as this user.
+  void _enterApp() {
+    Navigator.of(context).pushNamedAndRemoveUntil('/home', (_) => false);
+    // Redeem any invite link the user opened while logged out.
+    unawaited(DeepLinkService.instance.consumePendingToken());
+  }
+
+  Future<void> _continueAsGuest() async {
+    await context.read<AuthProvider>().continueAsGuest();
+    if (!mounted) return;
+    Navigator.of(context).pushNamedAndRemoveUntil('/home', (_) => false);
   }
 
   @override
@@ -111,21 +131,14 @@ class _LoginScreenState extends State<LoginScreen>
       );
     }
 
-    if (success && mounted) {
-      Navigator.pushReplacementNamed(context, '/home');
-      // Redeem any invite link the user opened while logged out.
-      unawaited(DeepLinkService.instance.consumePendingToken());
-    }
+    if (success && mounted) _enterApp();
   }
 
   Future<void> _googleSignIn() async {
     final auth = context.read<AuthProvider>();
     auth.clearError();
     final success = await auth.googleSignIn();
-    if (success && mounted) {
-      Navigator.pushReplacementNamed(context, '/home');
-      unawaited(DeepLinkService.instance.consumePendingToken());
-    }
+    if (success && mounted) _enterApp();
   }
 
   @override
@@ -138,6 +151,17 @@ class _LoginScreenState extends State<LoginScreen>
       body: SafeArea(
         child: Stack(
           children: [
+            // Opened from inside the app (guest → "Sign in"): allow going back.
+            if (Navigator.of(context).canPop())
+              Positioned(
+                top: 8,
+                left: 8,
+                child: IconButton(
+                  tooltip: 'Close',
+                  icon: Icon(Icons.close_rounded, color: palette.textMuted),
+                  onPressed: () => Navigator.of(context).pop(),
+                ),
+              ),
             // Hidden server-URL override (top-right corner). Highlighted
             // when the override is active so it's easy to confirm.
             Positioned(
@@ -297,6 +321,21 @@ class _LoginScreenState extends State<LoginScreen>
                             loading: auth.loading,
                             onPressed: _googleSignIn,
                           ),
+                          // First run only: browse without an account.
+                          if (!Navigator.of(context).canPop()) ...[
+                            const SizedBox(height: 8),
+                            TextButton(
+                              onPressed: auth.loading ? null : _continueAsGuest,
+                              child: Text(
+                                'Continue as guest',
+                                style: TextStyle(
+                                  color: palette.textSecondary,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ],
                         ],
                       ),
                     ),

@@ -170,8 +170,11 @@ class _PracticeModeScreenState extends State<PracticeModeScreen>
     }
   }
 
+  PracticeProvider? _practiceProvider;
+
   @override
   void didChangeDependencies() {
+    _practiceProvider = context.read<PracticeProvider>();
     super.didChangeDependencies();
     if (_initialized) return;
     _initialized = true;
@@ -509,7 +512,10 @@ class _PracticeModeScreenState extends State<PracticeModeScreen>
   }
 
   void _saveFinalProgress() {
-    final provider = context.read<PracticeProvider>();
+    // Runs from dispose(), when `context` can no longer look up providers —
+    // use the reference captured in didChangeDependencies.
+    final provider = _practiceProvider;
+    if (provider == null) return;
     final currentStanza =
         _lines.isEmpty ? 0 : _lines[_currentLineIndex].stanzaIndex;
     provider.saveProgress(
