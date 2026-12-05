@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageShell from "@/components/PageShell";
-import PeopleDirectory from "@/components/PeopleDirectory";
+import CategoryPeople from "@/components/CategoryPeople";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import {
   CATEGORIES,
@@ -44,7 +44,6 @@ export default async function CategoryPage({ params }: Props) {
     .filter((k) => k.category === category)
     .sort((a, b) => a.title.localeCompare(b.title));
   const people = peopleInCategory(index, category);
-  const unit: [string, string] = [info.label.toLowerCase(), info.plural.toLowerCase()];
 
   return (
     <PageShell eyebrow={`${items.length} ${info.plural}`} title={`${info.label} Lyrics`} subtitle={info.intro}>
@@ -62,30 +61,7 @@ export default async function CategoryPage({ params }: Props) {
 
       <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: info.label }]} />
 
-      {people.length > 0 ? (
-        <>
-          <h2 className="text-xl font-bold text-primary mb-1">
-            {`${info.reciters} & Shayars`}
-          </h2>
-          <p className="text-sm text-outline mb-5">
-            Choose a {info.reciter.toLowerCase()} or shayar to see their {info.plural.toLowerCase()}.
-          </p>
-          <PeopleDirectory
-            category={category}
-            people={people}
-            reciterLabel={info.reciter}
-            unit={unit}
-          />
-        </>
-      ) : null}
-
-      {people.length === 0 ? (
-        <p className="text-on-surface-variant">
-          {items.length === 0
-            ? `No ${info.plural.toLowerCase()} here yet — check back soon.`
-            : `${info.reciters} and shayars for these ${info.plural.toLowerCase()} are being added — check back soon.`}
-        </p>
-      ) : null}
+      <CategoryPeople category={category} people={people} kalaamCount={items.length} />
     </PageShell>
   );
 }

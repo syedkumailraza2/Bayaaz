@@ -1,25 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Script from "next/script";
+import GoogleButton from "@/components/GoogleButton";
 import { loginWithGoogle, loginWithPassword } from "@/lib/admin";
-
-// Same Google OAuth *Web* client the app uses as serverClientId; the server
-// verifies ID tokens against it. The site's origin must be listed under
-// "Authorized JavaScript origins" for this client in Google Cloud Console.
-const GOOGLE_CLIENT_ID =
-  process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ??
-  "484047874388-53lrv3vjscls2nfooiq1nb6a6l1a4b6v.apps.googleusercontent.com";
-
-type GoogleId = {
-  accounts: {
-    id: {
-      initialize: (o: { client_id: string; callback: (r: { credential: string }) => void }) => void;
-      renderButton: (el: HTMLElement, o: Record<string, unknown>) => void;
-    };
-  };
-};
 
 export default function AdminLogin() {
   const router = useRouter();
@@ -27,36 +11,12 @@ export default function AdminLogin() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [gisReady, setGisReady] = useState(false);
-  const googleBtn = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const g = (window as unknown as { google?: GoogleId }).google;
-    if (!gisReady || !g || !googleBtn.current) return;
-    g.accounts.id.initialize({
-      client_id: GOOGLE_CLIENT_ID,
-      callback: async ({ credential }) => {
-        setError(null);
-        setBusy(true);
-        try {
-          await loginWithGoogle(credential);
-          router.replace("/admin");
-        } catch (e) {
-          setError((e as Error).message);
-        } finally {
-          setBusy(false);
-        }
-      },
-    });
-    g.accounts.id.renderButton(googleBtn.current, { theme: "outline", size: "large", width: 320 });
-  }, [gisReady, router]);
-
-  async function onSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  async function run(fn: () => Promise<unknown>) {
     setError(null);
     setBusy(true);
     try {
-      await loginWithPassword(email.trim(), password);
+      await fn();
       router.replace("/admin");
     } catch (err) {
       setError((err as Error).message);
@@ -65,19 +25,20 @@ export default function AdminLogin() {
     }
   }
 
+  function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    run(() => loginWithPassword(email.trim(), password));
+  }
+
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
-      <Script
-        src="https://accounts.google.com/gsi/client"
-        strategy="afterInteractive"
-        onLoad={() => setGisReady(true)}
-        onReady={() => setGisReady(true)}
-      />
       <div className="w-full max-w-[360px] bg-white rounded-2xl hairline p-6 shadow-sm">
         <h1 className="text-2xl font-bold text-primary">BAYAAZ Admin</h1>
         <p className="text-sm text-on-surface-variant mt-1">Sign in with an admin account.</p>
 
-        <div ref={googleBtn} className="mt-6 min-h-[44px]" />
+        <div className="mt-6">
+          <GoogleButton text="signin_with" onCredential={(t) => run(() => loginWithGoogle(t))} />
+        </div>
 
         <div className="flex items-center gap-3 my-5 text-xs text-outline">
           <span className="flex-1 h-px bg-outline-variant/50" /> or <span className="flex-1 h-px bg-outline-variant/50" />

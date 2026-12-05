@@ -144,3 +144,16 @@ body {
 .legal-prose strong {
   color: var(--color-on-surface);
 }
+
+/* Signed-in vs public navbar (see components/Nav.tsx). */
+html[data-auth="1"] .nav-public,
+html:not([data-auth="1"]) .nav-app {
+  display: none;
+}
+
+/* Room for the signed-in bottom nav on phones. */
+@media (max-width: 767px) {
+  html[data-auth="1"] footer {
+    padding-bottom: 104px;
+  }
+}

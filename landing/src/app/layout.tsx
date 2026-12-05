@@ -10,6 +10,7 @@ import {
   siteUrl,
   websiteJsonLd,
 } from "@/lib/seo";
+import ServiceWorker from "@/components/ServiceWorker";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -108,10 +109,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${notoNaskh.variable} h-full antialiased`}
     >
+      <head>
+        {/* Before first paint: pick the signed-in or public navbar. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("bayaaz:token")||localStorage.getItem("bayaaz:admin-token"))document.documentElement.dataset.auth="1"}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col font-sans">
         {children}
+        <ServiceWorker />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

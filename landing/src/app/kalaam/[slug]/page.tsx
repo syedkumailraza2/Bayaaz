@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import PageShell from "@/components/PageShell";
 import ReferencePlayer from "@/components/ReferencePlayer";
+import KalaamActions from "@/components/KalaamActions";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import {
   CATEGORY_INFO,
@@ -185,6 +186,10 @@ export default async function KalaamPage({ params }: Props) {
           { name: k.title },
         ]}
       />
+
+      <div className="mb-8">
+        <KalaamActions kalaam={k} path={path} />
+      </div>
 
       {k.referenceAudio?.url ? (
         <ReferencePlayer media={k.referenceAudio} title={k.title} />

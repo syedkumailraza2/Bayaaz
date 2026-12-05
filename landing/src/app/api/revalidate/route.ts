@@ -1,4 +1,4 @@
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { API_URL } from "@/lib/api";
 
 // Called by the admin panel after a kalaam is created/edited/deleted so the
@@ -24,5 +24,9 @@ export async function POST(req: Request) {
 
   // The site is small: refresh every page (kalaam pages, categories, sitemap).
   revalidatePath("/", "layout");
+  // Metadata routes aren't part of the layout tree, and the sitemap reads the
+  // API through the "kalaams"-tagged data cache — refresh both.
+  revalidateTag("kalaams", { expire: 0 });
+  revalidatePath("/sitemap.xml");
   return Response.json({ revalidated: true });
 }

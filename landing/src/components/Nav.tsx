@@ -1,8 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
+import SignedInNav from "@/components/SignedInNav";
 import { CATEGORIES, CATEGORY_INFO } from "@/lib/api";
 
+/**
+ * Public navbar, or the signed-in one (Home / Explore / Saved + account).
+ * Both are in the HTML; CSS shows one based on <html data-auth>, which is set
+ * before first paint, so there's no flash and crawlers see the public nav.
+ */
 export default function Nav() {
+  return (
+    <>
+      <div className="nav-app">
+        <SignedInNav />
+      </div>
+      <div className="nav-public">
+        <PublicNav />
+      </div>
+    </>
+  );
+}
+
+function PublicNav() {
   return (
     <nav className="fixed top-0 w-full h-16 z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30">
       <div className="flex justify-between items-center gap-3 px-4 sm:px-6 md:px-8 max-w-[1200px] mx-auto h-full">
@@ -61,12 +80,12 @@ export default function Nav() {
             </ul>
           </details>
 
-          <a
-            href="/#get-started"
+          <Link
+            href="/login"
             className="bg-primary text-on-primary px-3.5 sm:px-5 py-2 rounded-lg text-[13px] sm:text-[14px] font-medium whitespace-nowrap active:scale-95 transition-all"
           >
             Get Started
-          </a>
+          </Link>
         </div>
       </div>
     </nav>

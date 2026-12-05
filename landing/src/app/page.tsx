@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Nav from "@/components/Nav";
@@ -26,7 +27,6 @@ export default async function Home() {
         [formatCount(stats.kalaams), "KALAAMS"],
         [formatCount(stats.poets), "POETS"],
         stats.reciters != null ? [formatCount(stats.reciters), "RECITERS"] : null,
-        stats.majalis != null ? [formatCount(stats.majalis), "MAJALIS HELD"] : null,
       ].filter(Boolean) as [string, string][])
     : [];
 
@@ -83,7 +83,7 @@ export default async function Home() {
                 See how it works
               </a>
             </div>
-            <div className="flex flex-wrap gap-4 md:gap-6 mt-3 font-mono text-[11px] text-outline uppercase tracking-[0.15em]">
+            <div className="flex flex-nowrap items-center whitespace-nowrap gap-2 sm:gap-4 md:gap-6 mt-3 font-mono text-[10px] sm:text-[11px] text-outline uppercase tracking-[0.06em] sm:tracking-[0.15em]">
               <span>Free</span>
               <span className="text-primary-fixed-dim">·</span>
               <span>Offline-First</span>
@@ -164,22 +164,22 @@ export default async function Home() {
           <h2 className="text-center text-[36px] md:text-[56px] text-primary mb-12 md:mb-20 tracking-tight font-bold">
             A growing home for tradition.
           </h2>
+          {/* Always one row: one column per KPI, at every screen size. */}
           <div
-            className={`grid grid-cols-2 hairline-t ${
-              kpis.length === 4 ? "md:grid-cols-4" : "md:grid-cols-2"
-            }`}
+            className="grid hairline-t"
+            style={{ gridTemplateColumns: `repeat(${kpis.length}, minmax(0, 1fr))` }}
           >
             {kpis.map(([value, label], idx, arr) => (
               <div
                 key={label}
-                className={`p-8 md:p-12 flex flex-col items-center ${
-                  idx < arr.length - 1 ? "md:hairline-r" : ""
+                className={`px-2 py-8 md:p-12 flex flex-col items-center ${
+                  idx < arr.length - 1 ? "hairline-r" : ""
                 }`}
               >
-                <span className="text-[56px] md:text-[88px] text-secondary tracking-tighter font-extrabold leading-none">
+                <span className="text-[34px] sm:text-[56px] md:text-[88px] text-secondary tracking-tighter font-extrabold leading-none whitespace-nowrap">
                   {value}
                 </span>
-                <span className="font-mono text-[11px] tracking-widest text-outline mt-3">
+                <span className="font-mono text-[10px] md:text-[11px] tracking-widest text-outline mt-3 text-center">
                   {label}
                 </span>
               </div>
@@ -386,12 +386,12 @@ export default async function Home() {
             add it to the collection.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 md:gap-6">
-            <a
-              href="mailto:kumailappdev@gmail.com?subject=BAYAAZ%20%E2%80%94%20Beta%20access%20request&body=Hi%20BAYAAZ%20team%2C%0A%0AI%E2%80%99d%20love%20early%20access%20to%20BAYAAZ.%20Please%20add%20me%20to%20the%20beta%20and%20let%20me%20know%20how%20I%20can%20start%20using%20it.%0A%0A(Optional)%20A%20bit%20about%20me%3A%0A%E2%80%A2%20Name%3A%0A%E2%80%A2%20I%E2%80%99m%20a%3A%20zakir%20%2F%20poet%20%2F%20listener%20%2F%20other%0A%E2%80%A2%20Device%3A%20iPhone%20%2F%20Android%0A%0AThank%20you!"
+            <Link
+              href="/login?mode=signup"
               className="bg-white text-primary px-8 py-4 rounded-2xl text-base md:text-lg font-semibold hover:bg-secondary-fixed-dim transition-colors text-center"
             >
               Get Started for free
-            </a>
+            </Link>
             <a
               href="mailto:kumailappdev@gmail.com?subject=BAYAAZ%20%E2%80%94%20Kalaam%20suggestion&body=Kalaam%20title%3A%0APoet%20%2F%20anjuman%3A%0ACategory%20(nauha%20%2F%20marsiya%20%2F%20qasida%20%2F%20qata)%3A%0ALyrics%20or%20a%20link%3A%0A"
               className="bg-primary-container text-on-primary-container border border-white/20 px-8 py-4 rounded-2xl text-base md:text-lg font-semibold hover:bg-white/10 transition-colors text-center"

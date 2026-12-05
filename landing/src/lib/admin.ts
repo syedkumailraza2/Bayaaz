@@ -1,107 +1,42 @@
 "use client";
 
-// Browser-side helpers for the admin panel. The API (Express on Render)
-// already allows cross-origin requests, so the panel talks to it directly
-// with the same JWT the mobile app uses.
+// Browser-side helpers for the admin panel. Sign-in/session live in
+// lib/session.ts (shared with the public /login and /feed pages).
 import { API_URL, type Category, type Kalaam, type ReferenceMedia } from "@/lib/api";
 
-const TOKEN_KEY = "bayaaz:admin-token";
-const USER_KEY = "bayaaz:admin-user";
+import {
+  ApiError,
+  apiFetch,
+  currentUser,
+  getToken,
+  logout,
+  signIn,
+  signInWithGoogle,
+  type SessionUser,
+} from "@/lib/session";
 
-export type AdminUser = { id: string; name: string; email: string; role: string };
+export { ApiError, apiFetch, getToken, logout };
 
-export function getToken(): string | null {
-  try {
-    return localStorage.getItem(TOKEN_KEY);
-  } catch {
-    return null;
-  }
-}
+export type AdminUser = SessionUser;
 
-export function getStoredUser(): AdminUser | null {
-  try {
-    const raw = localStorage.getItem(USER_KEY);
-    return raw ? (JSON.parse(raw) as AdminUser) : null;
-  } catch {
-    return null;
-  }
-}
-
-function saveSession(token: string, user: AdminUser) {
-  try {
-    localStorage.setItem(TOKEN_KEY, token);
-    localStorage.setItem(USER_KEY, JSON.stringify(user));
-  } catch {}
-}
-
-export function logout() {
-  try {
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(USER_KEY);
-  } catch {}
-}
-
-export class ApiError extends Error {
-  constructor(public status: number, message: string) {
-    super(message);
-  }
-}
-
-export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const token = getToken();
-  const res = await fetch(`${API_URL}${path}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...(init.headers || {}),
-    },
-  });
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    if (res.status === 401) logout();
-    throw new ApiError(res.status, body?.message || `Request failed (${res.status})`);
-  }
-  return body as T;
-}
-
-async function finishLogin(data: { token: string; user: AdminUser }) {
-  if (data.user.role !== "admin") {
+function requireAdmin(user: SessionUser) {
+  // Stay signed in as a regular user (the public feed still works).
+  if (user.role !== "admin") {
     throw new ApiError(403, "This account is not an admin.");
   }
-  saveSession(data.token, data.user);
-  return data.user;
+  return user;
 }
 
-export async function loginWithPassword(email: string, password: string) {
-  const data = await apiFetch<{ token: string; user: AdminUser }>("/auth/login", {
-    method: "POST",
-    body: JSON.stringify({ email, password }),
-  });
-  return finishLogin(data);
-}
+export const loginWithPassword = async (email: string, password: string) =>
+  requireAdmin(await signIn(email, password));
 
-export async function loginWithGoogle(idToken: string) {
-  const data = await apiFetch<{ token: string; user: AdminUser }>("/auth/google", {
-    method: "POST",
-    body: JSON.stringify({ idToken }),
-  });
-  return finishLogin(data);
-}
+export const loginWithGoogle = async (idToken: string) =>
+  requireAdmin(await signInWithGoogle(idToken));
 
 /** Re-checks the stored session against the server (role may have changed). */
 export async function verifySession(): Promise<AdminUser | null> {
-  if (!getToken()) return null;
-  try {
-    const { user } = await apiFetch<{ user: AdminUser }>("/auth/me");
-    if (user.role !== "admin") {
-      logout();
-      return null;
-    }
-    return user;
-  } catch {
-    return null;
-  }
+  const user = await currentUser();
+  return user && user.role === "admin" ? user : null;
 }
 
 // ─── Kalaam CRUD ───────────────────────────────────────────────────────────

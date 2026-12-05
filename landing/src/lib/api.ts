@@ -162,10 +162,15 @@ export async function getSiteStats(): Promise<SiteStats | null> {
 }
 
 /** 1240 → "1.2k", 12 → "12". */
+/**
+ * Rounded-down "N+" for public counters, so the numbers don't look precise
+ * or tiny: under 100 → step 10 (10+, 20+), under 1000 → step 50 (100+, 150+),
+ * otherwise step 100 (1,000+, 1,100+). Below 10 the exact number is shown.
+ */
 export function formatCount(n: number): string {
-  if (n < 1000) return String(n);
-  const k = n / 1000;
-  return `${k >= 10 ? Math.round(k) : k.toFixed(1).replace(/\.0$/, "")}k`;
+  if (!Number.isFinite(n) || n < 10) return String(Math.max(0, Math.floor(n || 0)));
+  const step = n < 100 ? 10 : n < 1000 ? 50 : 100;
+  return `${(Math.floor(n / step) * step).toLocaleString("en-US")}+`;
 }
 
 // ─── YouTube ───────────────────────────────────────────────────────────────
