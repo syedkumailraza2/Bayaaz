@@ -76,6 +76,24 @@ const kalaamSchema = new mongoose.Schema({
 
 kalaamSchema.index({ 'shayars.person': 1 });
 kalaamSchema.index({ 'reciters.person': 1 });
+// Feed: newest public first.
+kalaamSchema.index({ isPublic: 1, createdAt: -1 });
+
+// Any write clears the in-memory read cache (services/kalaamCache.js), so
+// likes, saves and edits show up on the next request. Read-count updates pass
+// `{ keepCache: true }` and patch the cached count instead.
+const kalaamCache = require('../services/kalaamCache');
+function clearCache() {
+  const opts = typeof this?.getOptions === 'function' ? this.getOptions() : {};
+  if (!opts.keepCache) kalaamCache.clearAll();
+}
+kalaamSchema.post(
+  ['updateOne', 'updateMany', 'findOneAndUpdate', 'findOneAndReplace', 'findOneAndDelete', 'replaceOne', 'deleteOne', 'deleteMany'],
+  { document: false, query: true },
+  clearCache,
+);
+kalaamSchema.post(['save', 'deleteOne', 'updateOne'], { document: true, query: false }, clearCache);
+kalaamSchema.post('insertMany', clearCache);
 
 // Shape a kalaam for the client: omit the raw `likes` array (which can grow
 // unbounded) and emit `likesCount` + `likedByMe`. Pass the requesting user's
@@ -98,6 +116,13 @@ kalaamSchema.statics.formatForClient = function (
     likes.some(uid => uid && uid.toString() === currentUserId.toString());
   delete obj.likes;
   obj.savesCount = typeof obj.savesCount === 'number' ? obj.savesCount : 0;
+  // Lean reads skip schema defaults; fill the ones clients rely on.
+  obj.reads = obj.reads || 0;
+  obj.shayars = obj.shayars || [];
+  obj.reciters = obj.reciters || [];
+  obj.tags = obj.tags || [];
+  if (obj.isPublic === undefined) obj.isPublic = true;
+  if (obj.referenceAudio === undefined) obj.referenceAudio = null;
   obj.savedByMe = !!(userSavedIds && obj._id && userSavedIds.has(obj._id.toString()));
   // `readers` can grow unbounded — clients only need the aggregate count
   // (already exposed via `reads`), so strip it from the payload.

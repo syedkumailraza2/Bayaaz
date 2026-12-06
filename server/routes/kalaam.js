@@ -1,4 +1,5 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const jwt = require('jsonwebtoken');
 const Kalaam = require('../model/Kalaam');
 const User = require('../model/User');
@@ -8,6 +9,7 @@ const requireAdmin = require('../middleware/requireAdmin');
 const { isAdmin } = require('../middleware/requireAdmin');
 const r2 = require('../services/r2');
 const { youtubeId, watchUrl } = require('../services/youtube');
+const kalaamCache = require('../services/kalaamCache');
 
 const router = express.Router();
 
@@ -123,14 +125,23 @@ router.get('/', async (req, res) => {
     const filter = buildFilter({ q, tag, category });
 
     const userId = tryAuth(req);
-    const [items, total, savedSet] = await Promise.all([
-      Kalaam.find(filter)
-        .select('-contentUrdu -contentHindi')
-        .populate('author', 'name avatar')
-        .sort({ createdAt: -1 })
-        .skip((page - 1) * limit)
-        .limit(limit),
-      Kalaam.countDocuments(filter),
+    // The page itself is the same for everyone → cached briefly; the
+    // per-user flags are added below.
+    const key = JSON.stringify([q || '', tag || '', category || '', page, limit]);
+    const [{ items, total }, savedSet] = await Promise.all([
+      kalaamCache.remember(kalaamCache.feed, key, async () => {
+        const [docs, count] = await Promise.all([
+          Kalaam.find(filter)
+            .select('-contentUrdu -contentHindi')
+            .populate('author', 'name avatar')
+            .sort({ createdAt: -1 })
+            .skip((page - 1) * limit)
+            .limit(limit)
+            .lean(),
+          Kalaam.countDocuments(filter),
+        ]);
+        return { items: docs, total: count };
+      }),
       loadSavedSet(userId),
     ]);
 
@@ -151,20 +162,23 @@ router.get('/', async (req, res) => {
 // the projection is tiny (a few hundred bytes per kalaam).
 router.get('/index', async (req, res) => {
   try {
-    const items = await Kalaam.find({ isPublic: true })
-      .select('title category poet shayars reciters updatedAt')
-      .sort({ updatedAt: -1 })
-      .lean();
+    const out = await kalaamCache.remember(kalaamCache.index, 'all', async () => {
+      const items = await Kalaam.find({ isPublic: true })
+        .select('title category poet shayars reciters updatedAt')
+        .sort({ updatedAt: -1 })
+        .lean();
+      return items.map(k => ({
+        id: String(k._id),
+        title: k.title,
+        category: k.category,
+        poet: k.poet || null,
+        shayars: personLinks(k.shayars),
+        reciters: personLinks(k.reciters),
+        updatedAt: k.updatedAt,
+      }));
+    });
     res.set('Cache-Control', 'public, max-age=300');
-    res.json(items.map(k => ({
-      id: String(k._id),
-      title: k.title,
-      category: k.category,
-      poet: k.poet || null,
-      shayars: personLinks(k.shayars),
-      reciters: personLinks(k.reciters),
-      updatedAt: k.updatedAt,
-    })));
+    res.json(out);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
@@ -198,20 +212,18 @@ const personLinks = (refs) => (refs || []).map((p) => ({ name: p.name, slug: p.s
 router.get('/stats', async (req, res) => {
   try {
     const Session = require('../model/Session');
-    // Poets / reciters = distinct People on public kalaams (not app users).
-    const [kalaams, poets, reciters, majalis] = await Promise.all([
-      Kalaam.countDocuments({ isPublic: true }),
-      Kalaam.distinct('shayars.person', { isPublic: true }),
-      Kalaam.distinct('reciters.person', { isPublic: true }),
-      Session.estimatedDocumentCount(),
-    ]);
-    res.set('Cache-Control', 'public, max-age=300');
-    res.json({
-      kalaams,
-      poets: poets.length,
-      reciters: reciters.length,
-      majalis,
+    const out = await kalaamCache.remember(kalaamCache.stats, 'all', async () => {
+      // Poets / reciters = distinct People on public kalaams (not app users).
+      const [kalaams, poets, reciters, majalis] = await Promise.all([
+        Kalaam.countDocuments({ isPublic: true }),
+        Kalaam.distinct('shayars.person', { isPublic: true }),
+        Kalaam.distinct('reciters.person', { isPublic: true }),
+        Session.estimatedDocumentCount(),
+      ]);
+      return { kalaams, poets: poets.length, reciters: reciters.length, majalis };
     });
+    res.set('Cache-Control', 'public, max-age=300');
+    res.json(out);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
@@ -372,12 +384,14 @@ router.post('/:id/view', async (req, res) => {
       add.anonReaders = deviceId;
     }
     // Atomic: only bumps when this user/browser hasn't read it before.
+    // keepCache: a read doesn't clear the cache; the cached count is patched.
     const bumped = await Kalaam.findOneAndUpdate(
       { _id: req.params.id, ...notYet },
       { $addToSet: add, $inc: { reads: 1 } },
-      { new: true, select: 'reads' },
+      { new: true, select: 'reads', keepCache: true },
     );
     if (bumped) {
+      kalaamCache.patchReads(bumped._id, bumped.reads);
       emitKalaamEngagement(req, bumped._id, { reads: bumped.reads });
       return res.json({ reads: bumped.reads });
     }
@@ -386,7 +400,7 @@ router.post('/:id/view', async (req, res) => {
     const existing = await Kalaam.findByIdAndUpdate(
       req.params.id,
       { $addToSet: add },
-      { new: true, select: 'reads' },
+      { new: true, select: 'reads', keepCache: true },
     );
     if (!existing) return res.status(404).json({ message: 'Not found' });
     return res.json({ reads: existing.reads || 0 });
@@ -430,23 +444,34 @@ router.get('/mine', auth, async (req, res) => {
 // GET /api/kalaams/:id
 router.get('/:id', async (req, res) => {
   try {
-    const kalaam = await Kalaam.findById(req.params.id).populate('author', 'name avatar');
+    const userId = tryAuth(req);
+    const id = String(req.params.id);
+    // Shared copy (incl. the anonymous like list, for likedByMe) is cached;
+    // private kalaams are never cached.
+    const [kalaam, savedSet] = await Promise.all([
+      kalaamCache.remember(kalaamCache.detail, id, async () => {
+        if (!mongoose.isValidObjectId(id)) return null;
+        const doc = await Kalaam.findById(id).select('+anonLikes').populate('author', 'name avatar').lean();
+        return doc && doc.isPublic !== false ? doc : doc ? { _private: doc } : null;
+      }),
+      loadSavedSet(userId),
+    ]);
     if (!kalaam) return res.status(404).json({ message: 'Kalaam not found' });
 
-    const userId = tryAuth(req);
-
-    if (!kalaam.isPublic) {
-      if (!userId || (kalaam.author._id.toString() !== userId && !(await isAdmin(userId)))) {
+    let doc = kalaam;
+    if (kalaam._private) {
+      kalaamCache.detail.delete(id);
+      doc = kalaam._private;
+      const authorId = doc.author?._id ? String(doc.author._id) : String(doc.author);
+      if (!userId || (authorId !== userId && !(await isAdmin(userId)))) {
         return res.status(403).json({ message: 'Private kalaam' });
       }
     }
 
-    const savedSet = await loadSavedSet(userId);
-    const out = fmt(kalaam, userId, savedSet);
+    const { anonLikes = [], ...shared } = doc;
+    const out = fmt(shared, userId, savedSet);
     const deviceId = deviceIdOf(req);
-    if (!out.likedByMe && deviceId) {
-      out.likedByMe = !!(await Kalaam.exists({ _id: kalaam._id, anonLikes: deviceId }));
-    }
+    if (!out.likedByMe && deviceId) out.likedByMe = anonLikes.includes(deviceId);
     res.json(out);
   } catch (err) {
     res.status(500).json({ message: err.message });
