@@ -9,7 +9,10 @@ export default function Splash() {
     // Show the intro once per browser session only — repeat views (and
     // in-site navigation back to home) go straight to the content.
     try {
-      if (sessionStorage.getItem("bayaaz:splash-seen")) {
+      if (
+        document.documentElement.dataset.splash === "off" ||
+        sessionStorage.getItem("bayaaz:splash-seen")
+      ) {
         setPhase("gone");
         return;
       }
@@ -33,6 +36,7 @@ export default function Splash() {
   return (
     <div
       aria-hidden
+      data-splash
       className={`fixed inset-0 z-[100] flex flex-col items-center justify-between py-14 transition-opacity duration-500 ${
         phase === "out" ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}

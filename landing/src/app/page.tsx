@@ -10,7 +10,7 @@ import { formatCount, getSiteStats } from "@/lib/api";
 export const metadata: Metadata = {
   title: {
     absolute:
-      "BAYAAZ — Nauha, Marsiya & Qasida lyrics from underrated poets and anjumans",
+      "BAYAAZ (MyBayaaz) — Nauha, Marsiya & Qasida Lyrics",
   },
   alternates: { canonical: "/" },
 };

@@ -113,10 +113,12 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${notoNaskh.variable} h-full antialiased`}
     >
       <head>
-        {/* Before first paint: pick the signed-in or public navbar. */}
+        {/* Before first paint: pick the signed-in or public navbar, and skip
+            the home intro (Splash) for repeat visits and crawlers so it never
+            covers the page while it loads. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("bayaaz:token")||localStorage.getItem("bayaaz:admin-token"))document.documentElement.dataset.auth="1"}catch(e){}`,
+            __html: `try{var d=document.documentElement;if(localStorage.getItem("bayaaz:token")||localStorage.getItem("bayaaz:admin-token"))d.dataset.auth="1";if(sessionStorage.getItem("bayaaz:splash-seen")||/bot|crawl|spider|lighthouse|pagespeed|headless/i.test(navigator.userAgent))d.dataset.splash="off"}catch(e){}`,
           }}
         />
       </head>

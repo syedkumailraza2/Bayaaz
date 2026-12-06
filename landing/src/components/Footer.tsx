@@ -54,7 +54,7 @@ export default function Footer() {
           </Link>
         </div>
         <p className="text-outline text-sm text-center">
-          © {new Date().getFullYear()} BAYAAZ. Engineered for the literary mind.
+          © {new Date().getFullYear()} BAYAAZ (MyBayaaz) — nauha, marsiya, qasida and qata lyrics.
         </p>
       </div>
     </footer>

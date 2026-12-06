@@ -157,3 +157,9 @@ html:not([data-auth="1"]) .nav-app {
     padding-bottom: 104px;
   }
 }
+
+/* Home intro: hidden before first paint on repeat visits / for crawlers
+   (set by the head script in layout.tsx). */
+html[data-splash="off"] [data-splash] {
+  display: none;
+}

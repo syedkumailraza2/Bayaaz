@@ -8,6 +8,10 @@ export const siteUrl = (
 
 export const siteName = "BAYAAZ";
 
+// Other names people search for the site (the domain is mybayaaz.com).
+// Used as `alternateName` so Google ties these searches to this site.
+export const siteAlternateNames = ["MyBayaaz", "My Bayaaz", "Bayaaz", "mybayaaz.com", "بیاض"];
+
 export const siteTagline = "Beyond the kalaams everyone remembers.";
 
 export const siteDescription =
@@ -19,6 +23,8 @@ export const siteShortDescription =
 export const siteKeywords = [
   "BAYAAZ",
   "bayaaz",
+  "MyBayaaz",
+  "mybayaaz",
   "kalaam",
   "kalam",
   "kalaam app",
@@ -56,6 +62,7 @@ export function organizationJsonLd() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteName,
+    alternateName: siteAlternateNames,
     url: siteUrl,
     logo: `${siteUrl}/icon-512.png`,
     email: contactEmail,
@@ -68,6 +75,7 @@ export function websiteJsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: siteName,
+    alternateName: siteAlternateNames,
     url: siteUrl,
     description: siteDescription,
   };
@@ -78,6 +86,7 @@ export function softwareApplicationJsonLd() {
     "@context": "https://schema.org",
     "@type": "MobileApplication",
     name: siteName,
+    alternateName: "MyBayaaz",
     operatingSystem: "iOS, Android",
     applicationCategory: "LifestyleApplication",
     description: siteDescription,

@@ -93,6 +93,9 @@ export type Kalaam = {
   tags?: string[];
   isPublic: boolean;
   content: { stanzaNumber: number; lines: string[] }[];
+  /** Same lyrics in Urdu / Hindi script, when the source had them. */
+  contentUrdu?: { stanzaNumber: number; lines: string[] }[] | null;
+  contentHindi?: { stanzaNumber: number; lines: string[] }[] | null;
   author?: { _id: string; name: string } | string;
   createdAt: string;
   updatedAt: string;
