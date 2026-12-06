@@ -10,6 +10,7 @@ import { AppHeader, BottomNav, type Tab } from "@/components/AppNav";
 import CategoryPeople from "@/components/CategoryPeople";
 import CategoryTile from "@/components/CategoryTile";
 import ReferencePlayer from "@/components/ReferencePlayer";
+import TeleprompterButton from "@/components/Teleprompter";
 import {
   CATEGORIES,
   CATEGORY_INFO,
@@ -518,6 +519,15 @@ function Reader({ k, onClose, onToggle }: { k: FeedKalaam; onClose: () => void; 
         <div className="-mx-3 mt-3">
           <Actions k={k} onToggle={onToggle} />
         </div>
+        <TeleprompterButton
+          kalaamId={k._id}
+          className="mt-3"
+          title={k.title}
+          subtitle={people.join(" · ")}
+          content={k.content ?? []}
+          contentUrdu={k.contentUrdu}
+          contentHindi={k.contentHindi}
+        />
         <div
           lang={urdu ? "ur" : "ur-Latn"}
           dir={urdu ? "rtl" : "ltr"}

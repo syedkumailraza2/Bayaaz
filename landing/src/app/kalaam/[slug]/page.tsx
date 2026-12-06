@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import PageShell from "@/components/PageShell";
 import ReferencePlayer from "@/components/ReferencePlayer";
 import KalaamActions from "@/components/KalaamActions";
+import TeleprompterButton from "@/components/Teleprompter";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import KalaamList from "@/components/KalaamList";
 import { alternateTitles, introText, relatedKalaams } from "@/lib/kalaamSeo";
@@ -218,6 +219,15 @@ export default async function KalaamPage({ params }: Props) {
 
       <div className="mb-8">
         <KalaamActions kalaam={k} path={path} />
+        <TeleprompterButton
+          kalaamId={k._id}
+          className="mt-4"
+          title={k.title}
+          subtitle={[joinNames(k.reciters), shayarNames(k)].filter(Boolean).join(" · ")}
+          content={k.content}
+          contentUrdu={k.contentUrdu}
+          contentHindi={k.contentHindi}
+        />
       </div>
 
       <div className="mb-8 max-w-[65ch] text-on-surface-variant leading-relaxed">
