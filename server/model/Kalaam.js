@@ -31,6 +31,11 @@ const personRefSchema = new mongoose.Schema({
 const kalaamSchema = new mongoose.Schema({
   title: { type: String, required: true, trim: true },
   content: { type: [stanzaSchema], required: true, validate: v => v.length > 0 },
+  // Optional copies of the lyrics in Urdu (Nastaliq) and Hindi (Devanagari)
+  // script, when the source had them. `content` stays the main text (usually
+  // Roman Urdu). Shown on the website for search; feeds leave them out.
+  contentUrdu: { type: [stanzaSchema], default: undefined },
+  contentHindi: { type: [stanzaSchema], default: undefined },
   category: { type: String, required: true, enum: CATEGORIES },
   isPublic: { type: Boolean, default: true },
   author: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },

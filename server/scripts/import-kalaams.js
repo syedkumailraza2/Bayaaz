@@ -20,6 +20,7 @@ const Kalaam = require('../model/Kalaam');
 const Person = require('../model/Person');
 const User = require('../model/User');
 const { youtubeId, watchUrl } = require('../services/youtube');
+const { normalizeContent } = require('../services/lyrics');
 
 const ROOT = path.join(__dirname, '..', '..');
 const args = process.argv.slice(2);
@@ -74,13 +75,26 @@ function tidyName(raw) {
 
 const names = (s) => [...new Set(String(s || '').split(',').map(tidyName).filter((n) => n.length >= 3))];
 
-function toContent(row) {
-  const text = row.lyrics_roman || row.lyrics_urdu || row.lyrics_hindi || '';
-  return text
+// Lyrics text (blank line between stanzas) → [{ stanzaNumber, lines }].
+function stanzas(text) {
+  return String(text || '')
     .split(/\n\s*\n/)
     .map((st) => st.split('\n').map((l) => l.trim()).filter(Boolean))
     .filter((lines) => lines.length)
     .map((lines, i) => ({ stanzaNumber: i + 1, lines }));
+}
+
+// Main text: Roman Urdu (spelling cleaned up), else Urdu, else Hindi.
+function toContent(row) {
+  return normalizeContent(stanzas(row.lyrics_roman || row.lyrics_urdu || row.lyrics_hindi));
+}
+
+// Extra scripts, only when they aren't already the main text.
+function extraScripts(row) {
+  const out = {};
+  if (row.lyrics_roman && row.lyrics_urdu) out.contentUrdu = stanzas(row.lyrics_urdu);
+  if ((row.lyrics_roman || row.lyrics_urdu) && row.lyrics_hindi) out.contentHindi = stanzas(row.lyrics_hindi);
+  return out;
 }
 
 (async () => {
@@ -134,6 +148,7 @@ function toContent(row) {
       title: p.title,
       category: p.category,
       content: p.content,
+      ...extraScripts(p.row),
       isPublic: true,
       author: author._id,
       tags: [],

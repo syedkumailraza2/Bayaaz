@@ -125,6 +125,7 @@ router.get('/', async (req, res) => {
     const userId = tryAuth(req);
     const [items, total, savedSet] = await Promise.all([
       Kalaam.find(filter)
+        .select('-contentUrdu -contentHindi')
         .populate('author', 'name avatar')
         .sort({ createdAt: -1 })
         .skip((page - 1) * limit)
@@ -226,6 +227,7 @@ router.get('/admin/all', auth, requireAdmin, async (req, res) => {
     const filter = buildFilter({ q, tag, category }, { includePrivate: true });
     const [items, total] = await Promise.all([
       Kalaam.find(filter)
+        .select('-contentUrdu -contentHindi')
         .populate('author', 'name avatar')
         .sort({ createdAt: -1 })
         .skip((page - 1) * limit)
