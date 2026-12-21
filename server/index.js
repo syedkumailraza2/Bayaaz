@@ -15,6 +15,7 @@ const inviteRoutes = require('./routes/invites');
 const sttRoutes = require('./routes/stt');
 const practiceRoutes = require('./routes/practice');
 const attachSessionHandlers = require('./socket/sessionNamespace');
+const { recoverInterruptedJobs } = require('./services/enrichmentJobs');
 
 // `VERCEL` is set automatically by Vercel's serverless runtime.
 // On Vercel:
@@ -84,6 +85,7 @@ app.use('/api/sessions', sessionRoutes);
 app.use('/api/invites', inviteRoutes);
 app.use('/api/stt', sttRoutes);
 app.use('/api/practice', practiceRoutes);
+app.use('/api/admin/content-enrichment', require('./routes/contentEnrichment'));
 
 app.get('/health', (_, res) => res.json({ status: 'ok' }));
 
@@ -151,6 +153,7 @@ if (!isServerless) {
   // Local / long-lived host: start the HTTP server.
   connectMongo()
     .then(() => {
+      recoverInterruptedJobs().catch((err) => console.warn('Enrichment job recovery failed:', err.message));
       server.listen(process.env.PORT || 5000, () =>
         console.log(`Server running on port ${process.env.PORT || 5000}`)
       );

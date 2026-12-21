@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Noto_Naskh_Arabic } from "next/font/google";
 import {
   organizationJsonLd,
   siteDescription,
@@ -12,22 +11,6 @@ import {
 } from "@/lib/seo";
 import ServiceWorker from "@/components/ServiceWorker";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const notoNaskh = Noto_Naskh_Arabic({
-  variable: "--font-naskh",
-  subsets: ["arabic"],
-  weight: ["400", "500", "600", "700"],
-});
 
 const title = `${siteName} — ${siteTagline}`;
 
@@ -110,9 +93,15 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${notoNaskh.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
       <head>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NKGLX58Q" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`,
+          }}
+        />
         {/* Before first paint: pick the signed-in or public navbar, and skip
             the home intro (Splash) for repeat visits and crawlers so it never
             covers the page while it loads. */}

@@ -35,3 +35,5 @@ landing/.turbo/
 
 # Server uploads (user-generated reference audio/video)
 server/uploads/
+
+specs/

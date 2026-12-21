@@ -77,6 +77,11 @@ const MyKalaamCacheSchema = CollectionSchema(
       id: 11,
       name: r'title',
       type: IsarType.string,
+    ),
+    r'year': PropertySchema(
+      id: 12,
+      name: r'year',
+      type: IsarType.string,
     )
   },
   estimateSize: _myKalaamCacheEstimateSize,
@@ -158,6 +163,12 @@ int _myKalaamCacheEstimateSize(
     }
   }
   bytesCount += 3 + object.title.length * 3;
+  {
+    final value = object.year;
+    if (value != null) {
+      bytesCount += 3 + value.length * 3;
+    }
+  }
   return bytesCount;
 }
 
@@ -184,6 +195,7 @@ void _myKalaamCacheSerialize(
   writer.writeString(offsets[9], object.serverId);
   writer.writeStringList(offsets[10], object.tags);
   writer.writeString(offsets[11], object.title);
+  writer.writeString(offsets[12], object.year);
 }
 
 MyKalaamCache _myKalaamCacheDeserialize(
@@ -212,6 +224,7 @@ MyKalaamCache _myKalaamCacheDeserialize(
   object.serverId = reader.readString(offsets[9]);
   object.tags = reader.readStringList(offsets[10]) ?? [];
   object.title = reader.readString(offsets[11]);
+  object.year = reader.readStringOrNull(offsets[12]);
   return object;
 }
 
@@ -252,6 +265,8 @@ P _myKalaamCacheDeserializeProp<P>(
       return (reader.readStringList(offset) ?? []) as P;
     case 11:
       return (reader.readString(offset)) as P;
+    case 12:
+      return (reader.readStringOrNull(offset)) as P;
     default:
       throw IsarError('Unknown property with id $propertyId');
   }
@@ -2030,6 +2045,159 @@ extension MyKalaamCacheQueryFilter
       ));
     });
   }
+
+  QueryBuilder<MyKalaamCache, MyKalaamCache, QAfterFilterCondition>
+      yearIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(const FilterCondition.isNull(
+        property: r'year',
+      ));
+    });
+  }
+
+  QueryBuilder<MyKalaamCache, MyKalaamCache, QAfterFilterCondition>
+      yearIsNotNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(const FilterCondition.isNotNull(
+        property: r'year',
+      ));
+    });
+  }
+
+  QueryBuilder<MyKalaamCache, MyKalaamCache, QAfterFilterCondition> yearEqualTo(
+    String? value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'year',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<MyKalaamCache, MyKalaamCache, QAfterFilterCondition>
+      yearGreaterThan(
+    String? value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        include: include,
+        property: r'year',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<MyKalaamCache, MyKalaamCache, QAfterFilterCondition>
+      yearLessThan(
+    String? value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.lessThan(
+        include: include,
+        property: r'year',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<MyKalaamCache, MyKalaamCache, QAfterFilterCondition> yearBetween(
+    String? lower,
+    String? upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.between(
+        property: r'year',
+        lower: lower,
+        includeLower: includeLower,
+        upper: upper,
+        includeUpper: includeUpper,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<MyKalaamCache, MyKalaamCache, QAfterFilterCondition>
+      yearStartsWith(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.startsWith(
+        property: r'year',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<MyKalaamCache, MyKalaamCache, QAfterFilterCondition>
+      yearEndsWith(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.endsWith(
+        property: r'year',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<MyKalaamCache, MyKalaamCache, QAfterFilterCondition>
+      yearContains(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.contains(
+        property: r'year',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<MyKalaamCache, MyKalaamCache, QAfterFilterCondition> yearMatches(
+      String pattern,
+      {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.matches(
+        property: r'year',
+        wildcard: pattern,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<MyKalaamCache, MyKalaamCache, QAfterFilterCondition>
+      yearIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'year',
+        value: '',
+      ));
+    });
+  }
+
+  QueryBuilder<MyKalaamCache, MyKalaamCache, QAfterFilterCondition>
+      yearIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        property: r'year',
+        value: '',
+      ));
+    });
+  }
 }
 
 extension MyKalaamCacheQueryObject
@@ -2173,6 +2341,18 @@ extension MyKalaamCacheQuerySortBy
   QueryBuilder<MyKalaamCache, MyKalaamCache, QAfterSortBy> sortByTitleDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'title', Sort.desc);
+    });
+  }
+
+  QueryBuilder<MyKalaamCache, MyKalaamCache, QAfterSortBy> sortByYear() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'year', Sort.asc);
+    });
+  }
+
+  QueryBuilder<MyKalaamCache, MyKalaamCache, QAfterSortBy> sortByYearDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'year', Sort.desc);
     });
   }
 }
@@ -2319,6 +2499,18 @@ extension MyKalaamCacheQuerySortThenBy
       return query.addSortBy(r'title', Sort.desc);
     });
   }
+
+  QueryBuilder<MyKalaamCache, MyKalaamCache, QAfterSortBy> thenByYear() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'year', Sort.asc);
+    });
+  }
+
+  QueryBuilder<MyKalaamCache, MyKalaamCache, QAfterSortBy> thenByYearDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'year', Sort.desc);
+    });
+  }
 }
 
 extension MyKalaamCacheQueryWhereDistinct
@@ -2393,6 +2585,13 @@ extension MyKalaamCacheQueryWhereDistinct
       {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'title', caseSensitive: caseSensitive);
+    });
+  }
+
+  QueryBuilder<MyKalaamCache, MyKalaamCache, QDistinct> distinctByYear(
+      {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'year', caseSensitive: caseSensitive);
     });
   }
 }
@@ -2476,6 +2675,12 @@ extension MyKalaamCacheQueryProperty
   QueryBuilder<MyKalaamCache, String, QQueryOperations> titleProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'title');
+    });
+  }
+
+  QueryBuilder<MyKalaamCache, String?, QQueryOperations> yearProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'year');
     });
   }
 }

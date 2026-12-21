@@ -12,6 +12,7 @@ class CachedKalaam {
   late String title;
   late List<CachedStanza> content;
   late String category;
+  String? year;
   late bool isPublic;
   String? poet;
 

@@ -7,7 +7,7 @@ import KalaamActions from "@/components/KalaamActions";
 import TeleprompterButton from "@/components/Teleprompter";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import KalaamList from "@/components/KalaamList";
-import { alternateTitles, introText, relatedKalaams } from "@/lib/kalaamSeo";
+import { alternateTitles, relatedKalaams } from "@/lib/kalaamSeo";
 import {
   CATEGORY_INFO,
   getKalaam,
@@ -157,9 +157,11 @@ export default async function KalaamPage({ params }: Props) {
   return (
     <PageShell
       eyebrow={info?.label ?? "Kalaam"}
-      title={k.title}
+      title={
+        k.title
+      }
       subtitle={
-        <span className="flex flex-col gap-1">
+        <span className="flex flex-wrap items-center gap-x-5 gap-y-1">
           {k.reciters?.length ? (
             <span>
               <span className="text-outline">{info?.reciter ?? "Reciter"}: </span>
@@ -175,6 +177,11 @@ export default async function KalaamPage({ params }: Props) {
             <span>
               <span className="text-outline">Shayar: </span>
               {k.poet}
+            </span>
+          ) : null}
+          {k.year ? (
+            <span>
+              <span className="text-outline">Year: </span>{k.year}
             </span>
           ) : null}
         </span>
@@ -230,9 +237,8 @@ export default async function KalaamPage({ params }: Props) {
         />
       </div>
 
-      <div className="mb-8 max-w-[65ch] text-on-surface-variant leading-relaxed">
-        <p>{introText(k)}</p>
-        {alsoKnown.length ? (
+      {alsoKnown.length ? (
+        <div className="mb-8 max-w-[65ch] text-on-surface-variant leading-relaxed">
           <p className="mt-2 text-sm text-outline">
             Also searched as: {alsoKnown.map((t, i) => (
               <span key={t}>
@@ -241,8 +247,8 @@ export default async function KalaamPage({ params }: Props) {
               </span>
             ))}
           </p>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
 
       {k.referenceAudio?.url ? (
         <ReferencePlayer media={k.referenceAudio} title={k.title} />

@@ -69,6 +69,23 @@ export default async function PersonPage({ params }: Props) {
   const name = data.person.name;
   const path = `/${category}/${person}`;
   const items = [...data.items].sort((a, b) => a.title.localeCompare(b.title));
+  const groups = new Map<string, typeof items>();
+  for (const item of items) {
+    const year = item.year?.trim() || "Undated";
+    const group = groups.get(year) ?? [];
+    group.push(item);
+    groups.set(year, group);
+  }
+  const yearGroups = [...groups.entries()].sort(([a], [b]) => {
+    if (a === "Undated") return 1;
+    if (b === "Undated") return -1;
+    const yearA = Number(a.match(/\d{3,4}/)?.[0]);
+    const yearB = Number(b.match(/\d{3,4}/)?.[0]);
+    if (Number.isFinite(yearA) && Number.isFinite(yearB) && yearA !== yearB) {
+      return yearB - yearA;
+    }
+    return a.localeCompare(b);
+  });
 
   return (
     <PageShell
@@ -110,7 +127,21 @@ export default async function PersonPage({ params }: Props) {
         ]}
       />
 
-      <KalaamList items={items} />
+      <div className="space-y-3">
+        {yearGroups.map(([year, yearItems]) => (
+          <details key={year} className="group rounded-xl hairline bg-white">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 font-semibold text-primary [&::-webkit-details-marker]:hidden">
+              <span>{year}</span>
+              <span className="text-sm font-normal text-outline">
+                {yearItems.length} {yearItems.length === 1 ? info.label.toLowerCase() : info.plural.toLowerCase()}
+              </span>
+            </summary>
+            <div className="border-t border-outline-variant/40 px-3">
+              <KalaamList items={yearItems} />
+            </div>
+          </details>
+        ))}
+      </div>
     </PageShell>
   );
 }

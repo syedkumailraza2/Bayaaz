@@ -54,14 +54,16 @@ class CategoryInfo {
 
 class IndexKalaam {
   final String id, title, category;
+  final String? year;
   final String? poet;
   final List<KalaamPerson> shayars, reciters;
-  IndexKalaam(this.id, this.title, this.category, this.poet, this.shayars, this.reciters);
+  IndexKalaam(this.id, this.title, this.category, this.year, this.poet, this.shayars, this.reciters);
 
   factory IndexKalaam.fromJson(Map<String, dynamic> j) => IndexKalaam(
         j['id'] as String,
         j['title'] as String? ?? '',
         j['category'] as String? ?? '',
+        j['year'] as String?,
         j['poet'] as String?,
         KalaamPerson.listFrom(j['shayars']),
         KalaamPerson.listFrom(j['reciters']),
@@ -74,6 +76,9 @@ class PersonSummary {
   bool isReciter = false, isShayar = false;
   PersonSummary(this.name, this.slug);
 }
+
+String _personSearchKey(String value) =>
+    value.toLowerCase().replaceAll(RegExp(r'\s+'), '');
 
 /// Everyone in a category (reciters and shayars together), most kalaams first.
 List<PersonSummary> peopleInCategory(List<IndexKalaam> index, String category) {
@@ -214,7 +219,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
     final people = index == null ? <PersonSummary>[] : peopleInCategory(index, _category);
     final shown = _query.isEmpty
         ? people
-        : people.where((p) => p.name.toLowerCase().contains(_query)).toList();
+        : people
+            .where((p) => _personSearchKey(p.name).contains(_personSearchKey(_query)))
+            .toList();
 
     return SafeArea(
       bottom: false,
@@ -505,6 +512,20 @@ class PersonKalaamsScreen extends StatelessWidget {
     final palette = _Palette.of(context);
     final info = CategoryInfo.all[category]!;
     final roles = [if (person.isReciter) info.reciter, if (person.isShayar) 'Shayar'].join(' · ');
+    final groups = <String, List<IndexKalaam>>{};
+    for (final kalaam in kalaams) {
+      final year = kalaam.year?.trim().isNotEmpty == true ? kalaam.year!.trim() : 'Undated';
+      groups.putIfAbsent(year, () => []).add(kalaam);
+    }
+    final years = groups.keys.toList()
+      ..sort((a, b) {
+        if (a == 'Undated') return 1;
+        if (b == 'Undated') return -1;
+        final yearA = int.tryParse(RegExp(r'\d{3,4}').firstMatch(a)?.group(0) ?? '');
+        final yearB = int.tryParse(RegExp(r'\d{3,4}').firstMatch(b)?.group(0) ?? '');
+        if (yearA != null && yearB != null && yearA != yearB) return yearB.compareTo(yearA);
+        return a.compareTo(b);
+      });
     return Scaffold(
       backgroundColor: palette.pageBg,
       appBar: AppBar(
@@ -539,7 +560,26 @@ class PersonKalaamsScreen extends StatelessWidget {
               ],
             ),
           ),
-          for (final k in kalaams) _IndexKalaamCard(kalaam: k, exclude: person.slug),
+          for (final year in years)
+            Card(
+              color: palette.cardBg,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: BorderSide(color: palette.divider),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: ExpansionTile(
+                title: Text(year, style: TextStyle(fontWeight: FontWeight.w700, color: palette.textPrimary)),
+                subtitle: Text(
+                  '${groups[year]!.length} ${groups[year]!.length == 1 ? info.label.toLowerCase() : info.plural.toLowerCase()}',
+                  style: TextStyle(color: palette.textSecondary),
+                ),
+                childrenPadding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
+                children: [
+                  for (final k in groups[year]!) _IndexKalaamCard(kalaam: k, exclude: person.slug),
+                ],
+              ),
+            ),
         ],
       ),
     );

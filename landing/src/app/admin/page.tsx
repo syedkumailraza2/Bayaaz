@@ -123,11 +123,14 @@ function KalaamTable() {
                 <tr key={k._id} className="border-t border-outline-variant/40">
                   <td className="p-3">
                     <div className="font-medium">{k.title}</div>
-                    {k.reciters?.length || k.poet ? (
+                    {k.reciters?.length || k.shayars?.length || k.poet || k.year ? (
                       <div className="text-outline">
                         {[
                           k.reciters?.map((p) => p.name).join(", "),
-                          k.poet ? `by ${k.poet}` : null,
+                          k.shayars?.length
+                            ? `by ${k.shayars.map((p) => p.name).join(", ")}`
+                            : k.poet ? `by ${k.poet}` : null,
+                          k.year ? `Year: ${k.year}` : null,
                         ]
                           .filter(Boolean)
                           .join(" · ")}
@@ -190,5 +193,5 @@ function KalaamTable() {
 }
 
 export default function AdminHome() {
-  return <AdminGuard>{() => <KalaamTable />}</AdminGuard>;
+  return <AdminGuard>{() => <><div className="mb-5 flex gap-4 text-sm"><Link href="/admin/enrichment" className="underline">Content enrichment</Link></div><KalaamTable /></>}</AdminGuard>;
 }

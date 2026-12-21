@@ -33,6 +33,7 @@ export default function KalaamEditor({ existing }: { existing?: Kalaam }) {
   const router = useRouter();
   const [title, setTitle] = useState(existing?.title ?? "");
   const [category, setCategory] = useState<Category>(existing?.category ?? "nauha");
+  const [year, setYear] = useState(existing?.year ?? "");
   const [shayars, setShayars] = useState<Chip[]>(toChips(existing?.shayars, existing?.poet));
   const [reciters, setReciters] = useState<Chip[]>(toChips(existing?.reciters));
   const media = existing?.referenceAudio ?? null;
@@ -60,6 +61,7 @@ export default function KalaamEditor({ existing }: { existing?: Kalaam }) {
     const input = {
       title: title.trim(),
       category,
+      year: year.trim(),
       shayars: shayars.map((c) => c.name),
       reciters: reciters.map((c) => c.name),
       tags: tags.split(",").map((t) => t.trim()).filter(Boolean),
@@ -135,7 +137,16 @@ export default function KalaamEditor({ existing }: { existing?: Kalaam }) {
             ))}
           </select>
         </label>
-        <div className="hidden md:block" />
+        <label className="block">
+          <span className="text-sm font-medium">Year (optional)</span>
+          <input
+            value={year}
+            onChange={(e) => setYear(e.target.value)}
+            placeholder="e.g. 1445 AH or 2024"
+            maxLength={24}
+            className="mt-1 w-full rounded-lg hairline px-3 py-2.5 bg-white"
+          />
+        </label>
         <div className="md:col-span-2">
           <PeopleInput
             label={CATEGORY_INFO[category].reciters}

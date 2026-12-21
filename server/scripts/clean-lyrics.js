@@ -78,8 +78,11 @@ function scriptsFromCsv() {
   const changes = [];
   for (const k of kalaams) {
     const set = {};
-    const cleaned = normalizeContent(k.content.map((s) => ({ stanzaNumber: s.stanzaNumber, lines: [...s.lines] })));
-    if (plain(cleaned) !== plain(k.content)) set.content = cleaned;
+    for (const field of ['content', 'contentUrdu', 'contentHindi']) {
+      if (!Array.isArray(k[field]) || !k[field].length) continue;
+      const cleaned = normalizeContent(k[field].map((s) => ({ stanzaNumber: s.stanzaNumber, lines: [...s.lines] })));
+      if (plain(cleaned) !== plain(k[field])) set[field] = cleaned;
+    }
 
     const src = scripts.get(String(k._id));
     // Only when the main text is the Roman version (so it's an extra script).
@@ -92,7 +95,7 @@ function scriptsFromCsv() {
 
   const n = (key) => changes.filter((c) => c.set[key]).length;
   console.log(`${kalaams.length} kalaams; ${changes.length} to update`);
-  console.log(`  spelling cleaned: ${n('content')}, Urdu added: ${n('contentUrdu')}, Hindi added: ${n('contentHindi')}`);
+  console.log(`  main text normalized: ${n('content')}, Urdu normalized/added: ${n('contentUrdu')}, Hindi normalized/added: ${n('contentHindi')}`);
   for (const { k, set } of changes.filter((c) => c.set.content).slice(0, 8)) {
     const before = k.content.flatMap((s) => s.lines);
     const after = set.content.flatMap((s) => s.lines);

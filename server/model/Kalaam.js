@@ -37,6 +37,8 @@ const kalaamSchema = new mongoose.Schema({
   contentUrdu: { type: [stanzaSchema], default: undefined },
   contentHindi: { type: [stanzaSchema], default: undefined },
   category: { type: String, required: true, enum: CATEGORIES },
+  // Optional year associated with the kalaam (accepts Gregorian or Hijri text).
+  year: { type: String, trim: true, maxlength: 24, default: undefined },
   isPublic: { type: Boolean, default: true },
   author: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   // Legacy free-text poet. Kept in sync with `shayars` (names joined by
@@ -72,6 +74,8 @@ const kalaamSchema = new mongoose.Schema({
   // attaches an audio/video/YouTube file in the create-kalaam screen, so
   // any device opening the kalaam can fetch and play it locally.
   referenceAudio: { type: referenceAudioSchema, default: null },
+  mergedInto: { type: mongoose.Schema.Types.ObjectId, ref: 'Kalaam', default: null, index: true },
+  mergedAt: { type: Date, default: null },
 }, { timestamps: true });
 
 kalaamSchema.index({ 'shayars.person': 1 });
@@ -121,6 +125,7 @@ kalaamSchema.statics.formatForClient = function (
   obj.shayars = obj.shayars || [];
   obj.reciters = obj.reciters || [];
   obj.tags = obj.tags || [];
+  obj.year = typeof obj.year === 'string' && obj.year.trim() ? obj.year.trim() : null;
   if (obj.isPublic === undefined) obj.isPublic = true;
   if (obj.referenceAudio === undefined) obj.referenceAudio = null;
   obj.savedByMe = !!(userSavedIds && obj._id && userSavedIds.has(obj._id.toString()));

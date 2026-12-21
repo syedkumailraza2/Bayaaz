@@ -9,7 +9,7 @@ export default function PageShell({
   children,
 }: {
   eyebrow: string;
-  title: string;
+  title: React.ReactNode;
   subtitle?: React.ReactNode;
   children: React.ReactNode;
 }) {

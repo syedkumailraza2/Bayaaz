@@ -44,6 +44,7 @@ export async function verifySession(): Promise<AdminUser | null> {
 export type KalaamInput = {
   title: string;
   category: Category;
+  year?: string;
   /** Names; new ones are added to the People table on save (admins). */
   shayars: string[];
   reciters: string[];

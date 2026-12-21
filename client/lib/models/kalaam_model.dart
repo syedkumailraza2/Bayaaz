@@ -65,6 +65,7 @@ class KalaamModel {
   final String title;
   final List<Stanza> content;
   final String category;
+  final String? year;
   final bool isPublic;
   final String? poet;
   final KalaamAuthor author;
@@ -97,6 +98,7 @@ class KalaamModel {
     required this.title,
     required this.content,
     required this.category,
+    this.year,
     required this.isPublic,
     this.poet,
     required this.author,
@@ -123,6 +125,7 @@ class KalaamModel {
     String? title,
     List<Stanza>? content,
     String? category,
+    String? year,
     bool? isPublic,
     String? poet,
     KalaamAuthor? author,
@@ -143,6 +146,7 @@ class KalaamModel {
       title: title ?? this.title,
       content: content ?? this.content,
       category: category ?? this.category,
+      year: year ?? this.year,
       isPublic: isPublic ?? this.isPublic,
       poet: poet ?? this.poet,
       author: author ?? this.author,
@@ -168,6 +172,7 @@ class KalaamModel {
             .map((s) => Stanza.fromJson(s as Map<String, dynamic>))
             .toList(),
         category: json['category'] ?? '',
+        year: json['year']?.toString(),
         isPublic: json['isPublic'] ?? true,
         poet: json['poet'],
         author: KalaamAuthor.fromJson(

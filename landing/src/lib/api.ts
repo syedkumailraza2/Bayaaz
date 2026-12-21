@@ -67,6 +67,7 @@ export type KalaamIndexItem = {
   id: string;
   title: string;
   category: Category;
+  year?: string | null;
   poet: string | null;
   /** Absent until the server is on the People release. */
   shayars?: PersonLink[];
@@ -86,6 +87,7 @@ export type Kalaam = {
   _id: string;
   title: string;
   category: Category;
+  year?: string | null;
   poet?: string;
   shayars?: PersonLink[];
   reciters?: PersonLink[];

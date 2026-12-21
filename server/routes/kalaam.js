@@ -164,13 +164,14 @@ router.get('/index', async (req, res) => {
   try {
     const out = await kalaamCache.remember(kalaamCache.index, 'all', async () => {
       const items = await Kalaam.find({ isPublic: true })
-        .select('title category poet shayars reciters updatedAt')
+        .select('title category year poet shayars reciters updatedAt')
         .sort({ updatedAt: -1 })
         .lean();
       return items.map(k => ({
         id: String(k._id),
         title: k.title,
         category: k.category,
+        year: k.year || null,
         poet: k.poet || null,
         shayars: personLinks(k.shayars),
         reciters: personLinks(k.reciters),
@@ -481,11 +482,12 @@ router.get('/:id', async (req, res) => {
 // POST /api/kalaams — create (admins only)
 router.post('/', auth, requireAdmin, async (req, res) => {
   try {
-    const { title, content, category, isPublic, tags } = req.body;
+    const { title, content, category, year, isPublic, tags } = req.body;
     const kalaam = new Kalaam({
       title,
       content,
       category,
+      year: typeof year === 'string' && year.trim() ? year.trim() : undefined,
       isPublic: isPublic !== undefined ? isPublic : true,
       tags: Array.isArray(tags) ? tags : [],
       author: req.user.id,
@@ -508,8 +510,17 @@ router.put('/:id', auth, async (req, res) => {
     if (!kalaam) return res.status(404).json({ message: 'Not found' });
     if (!(await canManage(kalaam, req.user.id))) return res.status(403).json({ message: 'Forbidden' });
 
-    const { title, content, category, isPublic, tags } = req.body;
-    Object.assign(kalaam, { title, content, category, isPublic, tags: Array.isArray(tags) ? tags : kalaam.tags });
+    const { title, content, category, year, isPublic, tags } = req.body;
+    Object.assign(kalaam, {
+      title,
+      content,
+      category,
+      isPublic,
+      tags: Array.isArray(tags) ? tags : kalaam.tags,
+    });
+    if (Object.prototype.hasOwnProperty.call(req.body, 'year')) {
+      kalaam.year = typeof year === 'string' && year.trim() ? year.trim() : undefined;
+    }
     await applyPeople(kalaam, req.body, req.user.id);
     await kalaam.save();
     await kalaam.populate('author', 'name avatar');

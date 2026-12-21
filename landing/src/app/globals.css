@@ -28,6 +28,12 @@
 }
 
 :root {
+  /* Offline-safe equivalents for the Google fonts previously loaded by
+     next/font. Browsers use the named local font when installed and retain a
+     stable system fallback in production/build environments without network. */
+  --font-geist-sans: "Geist", "Arial", sans-serif;
+  --font-geist-mono: "Geist Mono", "SFMono-Regular", monospace;
+  --font-naskh: "Noto Naskh Arabic", "Noto Sans Arabic", serif;
   --background: #ffffff;
   --foreground: #181d19;
   --hairline: #e6eae7;

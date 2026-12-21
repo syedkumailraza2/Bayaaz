@@ -43,7 +43,15 @@ function fixWord(w) {
 
 /** One line of lyrics. */
 function normalizeLine(line) {
-  return String(line).replace(/[A-Za-z]+/g, fixWord);
+  const tidy = String(line).replace(/[\t\u00a0 ]+/g, ' ').trim();
+  if (!/[A-Za-z]/.test(tidy)) return tidy;
+
+  // Normalize transliteration spelling first, then apply sentence case to the
+  // whole Latin-script line. This handles source text that arrives in ALL CAPS,
+  // all lowercase, or mixed casing. Keep the common repetition marker uppercase.
+  const normalized = tidy.replace(/[A-Za-z]+/g, fixWord).toLowerCase();
+  const sentenceCase = normalized.replace(/[a-z]/, (c) => c.toUpperCase());
+  return sentenceCase.replace(/\bx(\d+)\b/gi, (_, n) => `X${n}`);
 }
 
 /** Stanzas `[{ stanzaNumber, lines }]` → cleaned copy (same shape). */

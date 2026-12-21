@@ -465,6 +465,16 @@ class _TitleBlock extends StatelessWidget {
           ),
         ),
         ..._peopleLines(),
+        if (kalaam.year?.isNotEmpty == true) ...[
+          const SizedBox(height: 6),
+          Text(
+            'Year: ${kalaam.year}',
+            style: TextStyle(
+              fontSize: 13,
+              color: isDark ? Colors.white54 : _kInkMuted,
+            ),
+          ),
+        ],
         const SizedBox(height: 12),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,

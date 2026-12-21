@@ -9,6 +9,7 @@ CachedKalaam toCachedKalaam(KalaamModel m, {required int feedPosition}) {
     ..title = m.title
     ..content = m.content.map(_toCachedStanza).toList()
     ..category = m.category
+    ..year = m.year
     ..isPublic = m.isPublic
     ..poet = m.poet
     ..authorId = m.author.id
@@ -25,6 +26,7 @@ KalaamModel fromCachedKalaam(CachedKalaam c) => KalaamModel(
       title: c.title,
       content: c.content.map(_fromCachedStanza).toList(),
       category: c.category,
+      year: c.year,
       isPublic: c.isPublic,
       poet: c.poet,
       author: KalaamAuthor(
@@ -42,6 +44,7 @@ SavedKalaamCache toSavedKalaamCache(KalaamModel m, {required bool pendingSync}) 
     ..title = m.title
     ..content = m.content.map(_toCachedStanza).toList()
     ..category = m.category
+    ..year = m.year
     ..isPublic = m.isPublic
     ..poet = m.poet
     ..authorId = m.author.id
@@ -58,6 +61,7 @@ KalaamModel fromSavedKalaamCache(SavedKalaamCache c) => KalaamModel(
       title: c.title,
       content: c.content.map(_fromCachedStanza).toList(),
       category: c.category,
+      year: c.year,
       isPublic: c.isPublic,
       poet: c.poet,
       author: KalaamAuthor(
@@ -75,6 +79,7 @@ MyKalaamCache toMyKalaamCache(KalaamModel m) {
     ..title = m.title
     ..content = m.content.map(_toCachedStanza).toList()
     ..category = m.category
+    ..year = m.year
     ..isPublic = m.isPublic
     ..poet = m.poet
     ..authorId = m.author.id
@@ -90,6 +95,7 @@ KalaamModel fromMyKalaamCache(MyKalaamCache c) => KalaamModel(
       title: c.title,
       content: c.content.map(_fromCachedStanza).toList(),
       category: c.category,
+      year: c.year,
       isPublic: c.isPublic,
       poet: c.poet,
       author: KalaamAuthor(
