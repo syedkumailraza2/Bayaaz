@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Hide the server-rendered landing content while an existing session redirects
+   from the root page to the signed-in feed. */
+html[data-auth="1"] .home-landing-content {
+  display: none;
+}
+
 @theme {
   --color-surface: #f6fbf5;
   --color-surface-container-low: #f0f5ef;

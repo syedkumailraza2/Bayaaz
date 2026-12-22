@@ -18,7 +18,7 @@ const User = require('../model/User');
     const user = await User.findOneAndUpdate(
       { email },
       { $set: { role: revoke ? 'user' : 'admin' } },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!user) {
       console.error(`No user found with email ${email}. Sign up in the app first.`);

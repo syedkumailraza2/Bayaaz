@@ -1,0 +1,1083 @@
+{
+  "generatedAt": "2026-12-22T11:04:48.862Z",
+  "criteria": "Roman Urdu lyrics, category qasida, YouTube Data API video result, and title not already present in the qasida collection; review before import.",
+  "count": 8,
+  "records": [
+    {
+      "title": "Ae Shaheedo Ae Haider Ke Pyaro Tumko Zehra Dua De Rahi Hai",
+      "category": "qasida",
+      "content": [
+        {
+          "stanzaNumber": 1,
+          "lines": [
+            "Fasl e gul Hai ab jahaa mey aye shaheedo tum kahaa ho",
+            "Taazgii Hai gulsitaa mey aye shaheedo tum kahaa ho"
+          ]
+        },
+        {
+          "stanzaNumber": 2,
+          "lines": [
+            "Sabz o quraa'n dasht e dunya Hai tumhaarey ghum mey giryaa",
+            "Bulbuley shaaq e gulistaa roro kehtey Hai ye har aa'n"
+          ]
+        },
+        {
+          "stanzaNumber": 3,
+          "lines": [
+            "Merey phoolo merey guncho aye shaheedo tum kahaa ho"
+          ]
+        },
+        {
+          "stanzaNumber": 4,
+          "lines": [
+            "Chalkey raah e haqq pey tum ney kaam aisa kar dikhaaya",
+            "Shohdaa e karbala se apney waado ko nibhaaya"
+          ]
+        },
+        {
+          "stanzaNumber": 5,
+          "lines": [
+            "Aye jawaano ahd saazo aye shaheedo tum kahaa ho"
+          ]
+        },
+        {
+          "stanzaNumber": 6,
+          "lines": [
+            "Pursa daar e karbala they raunaq e farsh e aza they",
+            "Aashiq e qaak e shifaa they saajid e rabb e ulaa they"
+          ]
+        },
+        {
+          "stanzaNumber": 7,
+          "lines": [
+            "Shaahedee par roney waalo aye shaheedo tum kahaa ho"
+          ]
+        },
+        {
+          "stanzaNumber": 8,
+          "lines": [
+            "Tum julooso mey aza ke chalney waaley aagey aagey",
+            "Sogwaaro ko bachaakar sehgaye qudd bum dhamaakey"
+          ]
+        },
+        {
+          "stanzaNumber": 9,
+          "lines": [
+            "Raah e haqq ke jaanisaaro aye shaheedo tum kahaa ho"
+          ]
+        },
+        {
+          "stanzaNumber": 10,
+          "lines": [
+            "Tum muazzim tum musalli qalb e momin ki tasalli",
+            "Tum dua e sayyada ki har zamaaney mey tajalli"
+          ]
+        },
+        {
+          "stanzaNumber": 11,
+          "lines": [
+            "Ismato ke paasdaaro aye shaheedo tum kahaa ho"
+          ]
+        },
+        {
+          "stanzaNumber": 12,
+          "lines": [
+            "Bin tumhaarey kya bahaarey kaisey nagmey kya taraaney",
+            "Chashm namm Hai labb pey aahey hum milengey kab na jaaney"
+          ]
+        },
+        {
+          "stanzaNumber": 13,
+          "lines": [
+            "Paas apney ab bulaalo aye shaheedo tum jahaa ho"
+          ]
+        }
+      ],
+      "year": null,
+      "isPublic": false,
+      "author": "69f636b9fe15f25a4908869c",
+      "poet": null,
+      "shayars": [],
+      "reciters": [],
+      "tags": [],
+      "referenceAudio": {
+        "url": "https://www.youtube.com/watch?v=46zF8Mt5mx0",
+        "sourceType": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=46zF8Mt5mx0",
+        "durationMs": 585000,
+        "extension": "",
+        "uploadedAt": "2026-12-22T10:56:09.244Z"
+      },
+      "_review": {
+        "lyricsSource": "https://voiceofkarbalaemualla.blogspot.com/2022/03/ae-shaheedo-ae-haider-ke-pyaro-tumko.html",
+        "lyricsSourceSite": "voiceofkarbala",
+        "reciter": "Mir Hasan Mir",
+        "shayar": null,
+        "youtubeTitle": "Karbala Walo | Mir Hasan Mir",
+        "youtubeChannel": "Mir Hasan Mir",
+        "youtubeVideoId": "46zF8Mt5mx0",
+        "scraperNotes": "no shayar"
+      }
+    },
+    {
+      "title": "Ali se Poochhe Koi",
+      "category": "qasida",
+      "content": [
+        {
+          "stanzaNumber": 1,
+          "lines": [
+            "Haiya Alas Sala.....2",
+            "Haiya Ala Khairil Aal"
+          ]
+        },
+        {
+          "stanzaNumber": 2,
+          "lines": [
+            "Ali (A.s.) Se Pooche Fazilat Namaz Padh Ne Ki.....4",
+            "Jo Kar Raha Hai Mazamat Namaz Padh Ne Ki",
+            "Ali (A.s.) Se Pooche Fazilat Namaz Padh Ne Ki"
+          ]
+        },
+        {
+          "stanzaNumber": 3,
+          "lines": [
+            "Namaz Padni Hai Agar Waris E Namaz Ke Sath.....2",
+            "Abhi Se Daal Lo Aadat Namaz Padh Ne Ki",
+            "Ali (A.s.) Se Pooche Fazilat Namaz Padh Ne Ki"
+          ]
+        },
+        {
+          "stanzaNumber": 4,
+          "lines": [
+            "Mai Chahta Hun Ali (A.s.) Ke Ali (A.s.) Se Baat Karu.....2",
+            "Mujhe Yun Rehti Hai Ujlat Namaz Padh Ne Ki",
+            "Ali (A.s.) Se Pooche Fazilat Namaz Padh Ne Ki"
+          ]
+        },
+        {
+          "stanzaNumber": 5,
+          "lines": [
+            "Mai Jab Musalle Pe Aaun To Dil Yeh Kehta Hai.....2",
+            "Hai Karbala Se Ijazat Namaz Padh Ne Ki",
+            "Ali (A.s.) Se Pooche Fazilat Namaz Padh Ne Ki"
+          ]
+        },
+        {
+          "stanzaNumber": 6,
+          "lines": [
+            "Hai Muinkirane Nabi O Ali (A.s.) Jo Kehte Hai",
+            "Nahi Hai Koi Zarurat Namaz Padh Ne Ki",
+            "Agar Bagair Wilayat Ho Phir To Theek Hai Yeh.....2",
+            "Nahi Hai Koi Zarurat Namaz Padh Ne Ki",
+            "Ali (A.s.) Se Pooche Fazilat Namaz Padh Ne Ki"
+          ]
+        },
+        {
+          "stanzaNumber": 7,
+          "lines": [
+            "Mai Kibla Ru Tha Zaree E Hussain (A.s.) Saam Ne Thi.....2",
+            "Do Bala Ho Gai Lazzat Namaz Padh Ne Ki",
+            "Ali (A.s.) Se Pooche Fazilat Namaz Padh Ne Ki"
+          ]
+        },
+        {
+          "stanzaNumber": 8,
+          "lines": [
+            "Safe Namaz Pe Aau Ke Farsh E Matam Par.....2",
+            "Mai Kar Ke Aata Hun Niyat Namaz Pad Ne Ki",
+            "Ali (A.s.) Se Pooche Fazilat Namaz Padh Ne Ki"
+          ]
+        },
+        {
+          "stanzaNumber": 9,
+          "lines": [
+            "Namaz Padhti Rahi Karbala Me Unki Namaz.....2",
+            "Jo Kar Rahe The Hifazat Namaz Padh Ne Ki",
+            "Ali (A.s.) Se Pooche Fazilat Namaz Padh Ne Ki"
+          ]
+        },
+        {
+          "stanzaNumber": 10,
+          "lines": [
+            "Khuda Se Maang Takallum Ali (A.s.) Ali (A.s.) Ka Silah",
+            "Ali (A.s.) Se Maang Le Ujrat Namaz Padh Ne Ki",
+            "Ali (A.s.) Se Pooche Fazilat Namaz Padh Ne Ki"
+          ]
+        }
+      ],
+      "year": null,
+      "isPublic": false,
+      "author": "69f636b9fe15f25a4908869c",
+      "poet": null,
+      "shayars": [],
+      "reciters": [],
+      "tags": [],
+      "referenceAudio": {
+        "url": "https://www.youtube.com/watch?v=f69N9VDrRQw",
+        "sourceType": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=f69N9VDrRQw",
+        "durationMs": 364000,
+        "extension": "",
+        "uploadedAt": "2026-12-22T10:56:09.244Z"
+      },
+      "_review": {
+        "lyricsSource": "https://voiceofkarbalaemualla.blogspot.com/2021/07/mir-hasan-mir-manqabat-lyrics-2013.html",
+        "lyricsSourceSite": "voiceofkarbala",
+        "reciter": "Mir Hasan Mir",
+        "shayar": null,
+        "youtubeTitle": "Mir Hasan Mir | Fazeelat e Namaz | New Manqabat 2013-14 [HD]",
+        "youtubeChannel": "Mir Hasan Mir",
+        "youtubeVideoId": "f69N9VDrRQw",
+        "scraperNotes": "no shayar"
+      }
+    },
+    {
+      "title": "Aye Zair e Hussain",
+      "category": "qasida",
+      "content": [
+        {
+          "stanzaNumber": 1,
+          "lines": [
+            "Abad Wallah Ya Zehra (s.a.) Manind Sa Hussaina (a.s.).....3",
+            "As Salam....3 Aai Zair E Hussain Assalam"
+          ]
+        },
+        {
+          "stanzaNumber": 2,
+          "lines": [
+            "Labbaik Ya Hussain (A.s)....4"
+          ]
+        },
+        {
+          "stanzaNumber": 3,
+          "lines": [
+            "Aai Zair E Hussain (A.s) Assalam.....2"
+          ]
+        },
+        {
+          "stanzaNumber": 4,
+          "lines": [
+            "Allah (S.w.t.) ki Bahisht Ke Haqdar Assalam",
+            "Aai Turbate Hussain (A.s.) Ke Zawwar Assalam"
+          ]
+        },
+        {
+          "stanzaNumber": 5,
+          "lines": [
+            "Aai Zair E Hussain (A.s) Assalam.....4"
+          ]
+        },
+        {
+          "stanzaNumber": 6,
+          "lines": [
+            "Tujhpar Salam Shaam O Sahar Zair E Hussain (A.s.)",
+            "Zair Hai Tere Shams O Kamar Zair E Hussain (A.s.)",
+            "Khud Keh Rahe Hai Ahle Khabar Zair E Hussain (A.s.)",
+            "Tu Tha Gunagar Magar Zair E Hussain (A.s.)",
+            "Tera Thikana Barsare Aflak Ho Gaya",
+            "Zam Zam Sada e Deta Hai Tu Paak Ho Gaya"
+          ]
+        },
+        {
+          "stanzaNumber": 7,
+          "lines": [
+            "Aai Zair E Hussain (A.s) Assalam.....4"
+          ]
+        },
+        {
+          "stanzaNumber": 8,
+          "lines": [
+            "Haj Ka Sawab Lekar Utha Tera Har Kadam",
+            "Rakha Kadam Zameen Pe To Umrah Hua Rakam",
+            "Aawaz Aa Rahi Hai Yeh Nabion Ki Dam Ba Dam",
+            "Tu Zair E Hussain (A.s.) Tere Zaireen Hai Hum",
+            "Deedar Kar Ke Rauzae Sarwar Ka Farsh Par",
+            "Tu Ne Khuda Ko Dekhliya Jaake Arsh Par"
+          ]
+        },
+        {
+          "stanzaNumber": 9,
+          "lines": [
+            "Aai Zair E Hussain (A.s) Assalam.....4"
+          ]
+        },
+        {
+          "stanzaNumber": 10,
+          "lines": [
+            "Khola Hai Rab Ne Bab E Fazilat Tere Liye",
+            "Kudsi bhi Kar Rahe Hai Ibadat Tere Liye",
+            "Kausar Hai Tere Waaste Jannat Tere Liye",
+            "Arfe Ke Roz Hai Yeh Saadat Tere Liye",
+            "Mumtaz Kar Diya Tere Masjood Ne Tujhe",
+            "Haji se Pehle Deha Hai Mabood Ne Tujhe"
+          ]
+        },
+        {
+          "stanzaNumber": 11,
+          "lines": [
+            "Aai Zair E Hussain (A.s) Assalam.....4"
+          ]
+        },
+        {
+          "stanzaNumber": 12,
+          "lines": [
+            "Tujhko Dua E Binte Payambar Naaseeb Hai",
+            "Kismat Ko Naaz Hai Woh Mukaddar Naseeb Hai",
+            "Tera Malaika Se Bhi Badh Kar Naseeb Hai",
+            "Kya Martaba Tujhe Share Mhehshar Naseeb Hai",
+            "Jub Naseeran e Shah Ko Khalik Bulaienga",
+            "Mhehshar Me Tu Bhi Sath Bahattar Ke Jaienga"
+          ]
+        },
+        {
+          "stanzaNumber": 13,
+          "lines": [
+            "Aai Zair E Hussain (A.s) Assalam.....4"
+          ]
+        },
+        {
+          "stanzaNumber": 14,
+          "lines": [
+            "Haj Ke Bagair Haj Ka Fariza Ada Kiya",
+            "Mausam Ki Koi Fikr Na Khaufe Kaza Kiya",
+            "Chalo Se Apne Marhame Zakhme Ana Kiya",
+            "Tune Barahna Pa Safar E Karbala Kiya",
+            "Katre Tere Pasine Ke Kya Kaam Aaie Hai",
+            "Allah (S.w.t.) Ne Unhi Se Farishte Banaie Hai"
+          ]
+        },
+        {
+          "stanzaNumber": 15,
+          "lines": [
+            "Aai Zair E Hussain (A.s) Assalam.....4"
+          ]
+        },
+        {
+          "stanzaNumber": 16,
+          "lines": [
+            "Kis tarha Se Bayan Ho Manzar Woh Ish Ke",
+            "Paidal Jo Karbala Ko Nikalte Hai Kaafle",
+            "Koi Najaf Se Aur Koi Basrah Ki Rah Se",
+            "Hathon Me Ya Hussain (A.s.) Ke Parcham Liye Hue",
+            "Zair Jo Karbala Ki Taraf Daude Jaate Hai",
+            "Abbas (A.s.) Chal Ke Khud Unhe Lene Ko Aate Hai"
+          ]
+        },
+        {
+          "stanzaNumber": 17,
+          "lines": [
+            "Aai Zair E Hussain (A.s) Assalam.....4"
+          ]
+        },
+        {
+          "stanzaNumber": 18,
+          "lines": [
+            "Hoti Hai Ek Katar E Mawkib Wahan Saji",
+            "Khidmat Me Zaieereen Ki Rehta Hai Har Koi",
+            "Pani Liye Koi To Koi Ban Ke Malishi",
+            "Un Khadimon Ke Ishk Pe Kehta Hai Dil Yahi",
+            "Karte Hai Saaf Aa Ke Pasina Jabeen Se",
+            "Mil Ne Hussain (A.s.) Aate Hai Jub Khadmeen Se"
+          ]
+        },
+        {
+          "stanzaNumber": 19,
+          "lines": [
+            "Aai Zair E Hussain (A.s) Assalam.....4"
+          ]
+        },
+        {
+          "stanzaNumber": 20,
+          "lines": [
+            "Dulhan Ki Tarha Rah Sajate Hai Aashikeen",
+            "Khaime Mohabbaton Ke Lagate Hai Aashikeen",
+            "Jo Saal Bhar Me Risk Kamate Hai Aashikeen",
+            "Daulat Woh Zairon Pe Lutate Hai Aashikeen",
+            "Kehte Hai Phir Bhi Kalb Hamare Na Bhar Sake",
+            "Hum Zair E Hussain (A.s.) Ki Khidmat Na Kar Sake"
+          ]
+        },
+        {
+          "stanzaNumber": 21,
+          "lines": [
+            "Aai Zair E Hussain (A.s) Assalam.....4"
+          ]
+        },
+        {
+          "stanzaNumber": 22,
+          "lines": [
+            "Jo Raste Me Karbobal Ke Guzaar Gai",
+            "Kaise Kahu Ke Mir Takallum Woh Mar Gaie",
+            "Pardes Me The Laut Ke Woh Apne Ghar Gaie",
+            "Aaie Ajal Bataun Woh Zair Kidhar Gaie",
+            "Dare Fana Se Mulk E Baka Legaie Hussain (A.s.)",
+            "Khud Aake Unko Karbobala Le Gaie Hussain (A.s.)"
+          ]
+        },
+        {
+          "stanzaNumber": 23,
+          "lines": [
+            "Aai Zair E Hussain (A.s) Assalam.....4"
+          ]
+        },
+        {
+          "stanzaNumber": 24,
+          "lines": [
+            "Abad Wallah Ya Zehra (s.a.) Manind Sa Hussaina (A.s.).....2"
+          ]
+        },
+        {
+          "stanzaNumber": 25,
+          "lines": [
+            "As Salam .....3"
+          ]
+        }
+      ],
+      "year": null,
+      "isPublic": false,
+      "author": "69f636b9fe15f25a4908869c",
+      "poet": null,
+      "shayars": [],
+      "reciters": [],
+      "tags": [],
+      "referenceAudio": {
+        "url": "https://www.youtube.com/watch?v=CwxsdfrWdpM",
+        "sourceType": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=CwxsdfrWdpM",
+        "durationMs": 567000,
+        "extension": "",
+        "uploadedAt": "2026-12-22T10:56:09.244Z"
+      },
+      "_review": {
+        "lyricsSource": "https://voiceofkarbalaemualla.blogspot.com/2021/07/mir-hasan-mir-manqabat-lyrics-aye-zair.html",
+        "lyricsSourceSite": "voiceofkarbala",
+        "reciter": "Mir Hasan Mir",
+        "shayar": null,
+        "youtubeTitle": "Mir Hasan Mir | Aye Zair e Husain (as) | New Manqabat 2013-14 [HD]",
+        "youtubeChannel": "Mir Hasan Mir",
+        "youtubeVideoId": "CwxsdfrWdpM",
+        "scraperNotes": "no shayar"
+      }
+    },
+    {
+      "title": "Celebration",
+      "category": "qasida",
+      "content": [
+        {
+          "stanzaNumber": 1,
+          "lines": [
+            "Jab Aaiyae Baligh Tere Tewar Nazar Aaie.....3"
+          ]
+        },
+        {
+          "stanzaNumber": 2,
+          "lines": [
+            "Dunia Me Ali (A.s.) Sub Se Kadawar Nazar Aaie",
+            "Jab Ayaa E Ballig Tere Tewar Nazar Aaie"
+          ]
+        },
+        {
+          "stanzaNumber": 3,
+          "lines": [
+            "Suraj Ki Kahin Dhoop Kahin Ishk Ka Saaya.....2",
+            "Ek Wakht Me Do Tarha Ke Manzar Nazar Aaie",
+            "Jab Ayaa E Ballig Tere Tewar Nazar Aaie"
+          ]
+        },
+        {
+          "stanzaNumber": 4,
+          "lines": [
+            "Ek Noor Ke Do Tukde The Aania E Khum Me.....2",
+            "Jis Rukh Se Bhi Dekha Woh Barabar Nazar Aaie",
+            "Jab Ayaa E Ballig Tere Tewar Nazar Aaie"
+          ]
+        },
+        {
+          "stanzaNumber": 5,
+          "lines": [
+            "Elan Wilayat Ka Hazaron Ne Suna Tha.....2",
+            "Mangi Jo Shahadat To Bahattar Nazar Aaie",
+            "Jab Ayaa e Ballig Tere Tewar Nazar Aaie"
+          ]
+        },
+        {
+          "stanzaNumber": 6,
+          "lines": [
+            "Hathon Se Mere Chut Gaya Sagar E Kausar.....2",
+            "Kausar Pe Jo Khud Saki E Kausar Nazar Aaie",
+            "Jab Ayaa E Ballig Tere Tewar Nazar Aaie"
+          ]
+        },
+        {
+          "stanzaNumber": 7,
+          "lines": [
+            "Allah (S.w.t.) Re Yeh Mojiz E Noor E Wilayat.....2",
+            "Andhon Ko Bhi Maidan Me Haidar Nazar Aaie",
+            "Jab Ayaa E Ballig Tere Tewar Nazar Aaie"
+          ]
+        },
+        {
+          "stanzaNumber": 8,
+          "lines": [
+            "Nabion Ko Jahan Dhoond Raha Tha Mai Wahan Par.....2",
+            "Fizza Nazar Aaie Kabhi Kambar Nazar Aaie",
+            "Jab Ayaa E Ballig Tere Tewar Nazar Aaie"
+          ]
+        },
+        {
+          "stanzaNumber": 9,
+          "lines": [
+            "Kehdena Yeh Behlol Hai Yeh Mir Hasan Bhi.....2",
+            "Dunia Jo Uthaie Hue Patthar Nazar Aaie",
+            "Jab Ayaa E Ballig Tere Tewar Nazar Aaie"
+          ]
+        }
+      ],
+      "year": null,
+      "isPublic": false,
+      "author": "69f636b9fe15f25a4908869c",
+      "poet": null,
+      "shayars": [],
+      "reciters": [],
+      "tags": [],
+      "referenceAudio": {
+        "url": "https://www.youtube.com/watch?v=JM1bL4Sg5jg",
+        "sourceType": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=JM1bL4Sg5jg",
+        "durationMs": 515000,
+        "extension": "",
+        "uploadedAt": "2026-12-22T10:56:09.245Z"
+      },
+      "_review": {
+        "lyricsSource": "https://voiceofkarbalaemualla.blogspot.com/2021/07/mir-hasan-mir-manqabat-lyrics-eid-e.html",
+        "lyricsSourceSite": "voiceofkarbala",
+        "reciter": "Mir Hasan Mir",
+        "shayar": null,
+        "youtubeTitle": "13 Rajab Manqabat | Mir Hasan Mir | Mir Qasim Mir | Mein Kuch Soch Raha Hoon | Mola Ali Manqabat",
+        "youtubeChannel": "Banda E Murtaza",
+        "youtubeVideoId": "JM1bL4Sg5jg",
+        "scraperNotes": "no shayar"
+      }
+    },
+    {
+      "title": "Eid e Ghadeer Special",
+      "category": "qasida",
+      "content": [
+        {
+          "stanzaNumber": 1,
+          "lines": [
+            "Ali (A.s.) Maula"
+          ]
+        },
+        {
+          "stanzaNumber": 2,
+          "lines": [
+            "Ali (A.s.) Ali (A.s.) Ali (A.s.) Ali (A.s.) Bol"
+          ]
+        },
+        {
+          "stanzaNumber": 3,
+          "lines": [
+            "Yeh Zuban Kaat Do",
+            "Jism Jaan Kaat Do",
+            "Midhate Murtuza Ki Sada Do Mujhe",
+            "Zikre Shahe Najaf Se Rukunga Nahi",
+            "Chahe Sau Baar Suli Chadha Do Mujhe",
+            "Tukde Tukde Karo Mera Sara Badan",
+            "Aag Rausan Karo Aur Jalado Mujhe",
+            "Jub Mere Jism Ki Rakh Baan Jaaie Na",
+            "Jahilon Phir Hawa Me Udha Do Mujhe",
+            "Ek Do Din Nahi Subhe Mehshar Talak",
+            "Jis Taraf Jis Jagah Yeh Hawa Jaiengi",
+            "Yeh Halali Mawali Ka Wada Rahi",
+            "Ya Ali (a.s.) Ya Ali (a.s.) Ki Sada Aaiengi"
+          ]
+        },
+        {
+          "stanzaNumber": 4,
+          "lines": [
+            "Ali (A.s.) Ali (A.s.) Ali (A.s.) Ali (A.s.) Bol.....4"
+          ]
+        },
+        {
+          "stanzaNumber": 5,
+          "lines": [
+            "Mesam Ki Tarha Tune , Gar Hona Hai Anmol",
+            "Ali (A.s.) Ali (A.s.) Ali (A.s.) Ali (A.s.) Bol.....4"
+          ]
+        },
+        {
+          "stanzaNumber": 6,
+          "lines": [
+            "Khud Bigda Hua Tera Har Kaam Banaengi",
+            "Taqdeer Tere Piche Piche Chali Aaiengi",
+            "Dar Dar Na Laga Phere.....",
+            "Dar Dar Na Laga Phere, Bus Khol Ke Khashkol",
+            "Ali (A.s.) Ali (A.s.) Ali (A.s.) Ali (A.s.) Bol.....4"
+          ]
+        },
+        {
+          "stanzaNumber": 7,
+          "lines": [
+            "Baghdad Ki Galion Me Yeh Kaisi Tijarat Hai",
+            "Pucha Jo Zubeda Ne Kya Khuld Ki Kimat Hai",
+            "Rukh Su E Najaf Karke.....",
+            "Rukh Su E Najaf Karke,Kehne Laga Behlol",
+            "Ali (A.s.) Ali (A.s.) Ali (A.s.) Ali (A.s.) Bol.....4"
+          ]
+        },
+        {
+          "stanzaNumber": 8,
+          "lines": [
+            "Yeh Raz Koi Samajhta Nahi Nabi Ke Siva",
+            "Mujhe Kishi Se Mohabbat Nahi Ali (A.s.) Ke Siva",
+            "Fishar E Kabar Se Dozak Se Aur Mushkil Se",
+            "Koi Bacha Nahi Sakta Ali (A.s.) Ali (A.s.) Ke Siva",
+            "Ali (A.s.) Ali (A.s.) Ali (A.s.) Ali (A.s.) Bol.....4"
+          ]
+        },
+        {
+          "stanzaNumber": 9,
+          "lines": [
+            "Milne Ke Liye Tujhse Aaie Hai Ter Maula",
+            "Tu Aashik E Haider (A.s.) Kya Khauf Hai Turbat Ka",
+            "Bole Yeh Malak Mujhse.....",
+            "Bole Yeh Malak Mujhse Aankhen To Zara Khol",
+            "Ali (A.s.) Ali (A.s.) Ali (A.s.) Ali (A.s.) Bol.....4"
+          ]
+        },
+        {
+          "stanzaNumber": 10,
+          "lines": [
+            "Maula Ki Mawadat Se Maulai E Bana Ta Hai",
+            "Aulad Ko Har Momin Bachpan Se Sikha Ta Hai",
+            "Jub Rab Ne Zaban Di Hai.....",
+            "Ali (A.s.) Ali (A.s.) Ali (A.s.) Ali (A.s.) Bol.....4"
+          ]
+        },
+        {
+          "stanzaNumber": 11,
+          "lines": [
+            "Yehi Wazifa Hai Mera Yehi Tarana Hai",
+            "Ali (A.s.) Ali (A.s.) Se Talluk Bada Purana Hai",
+            "Zamane Maann Leh Mashwara Takallum Ka",
+            "Munafikon Se Aqeeda Agar Bachana Hai",
+            "Ali (A.s.) Ali (A.s.) Ali (A.s.) Ali (A.s.) Bol.....4"
+          ]
+        }
+      ],
+      "year": null,
+      "isPublic": false,
+      "author": "69f636b9fe15f25a4908869c",
+      "poet": null,
+      "shayars": [],
+      "reciters": [],
+      "tags": [],
+      "referenceAudio": {
+        "url": "https://www.youtube.com/watch?v=1VNIYUBFLPY",
+        "sourceType": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=1VNIYUBFLPY",
+        "durationMs": 461000,
+        "extension": "",
+        "uploadedAt": "2026-12-22T10:56:09.246Z"
+      },
+      "_review": {
+        "lyricsSource": "https://voiceofkarbalaemualla.blogspot.com/2021/07/ali-ali-ali-ali-bol-eid-e-ghadeer.html",
+        "lyricsSourceSite": "voiceofkarbala",
+        "reciter": "Mir Hasan Mir",
+        "shayar": null,
+        "youtubeTitle": "Ghadeer Ka Rasta Na Chorna | Mir Hasan Mir | Eid e Ghadeer Manqabat 2021 | New Manqabat 2021",
+        "youtubeChannel": "Mir Hasan Mir",
+        "youtubeVideoId": "1VNIYUBFLPY",
+        "scraperNotes": "no shayar"
+      }
+    },
+    {
+      "title": "Jab Khuda Ko Pukara",
+      "category": "qasida",
+      "content": [
+        {
+          "stanzaNumber": 1,
+          "lines": [
+            "Ali (A.s.) Aa Gaie.....4"
+          ]
+        },
+        {
+          "stanzaNumber": 2,
+          "lines": [
+            "Jub Khuda Ko Pukara Ali (A.s.) Aagaie, Jub Ali (A.s.) Aagaie Zindagi"
+          ]
+        },
+        {
+          "stanzaNumber": 3,
+          "lines": [
+            "Aagaie.....3"
+          ]
+        },
+        {
+          "stanzaNumber": 4,
+          "lines": [
+            "Zindagi Bandagi Raushni Aagai,",
+            "Raushni Aagai Aagai Aagai"
+          ]
+        },
+        {
+          "stanzaNumber": 5,
+          "lines": [
+            "Jub Khuda Ko Pukara Ali (A.s.) Aagaie,",
+            "Jub Ali (A.s.) Aagaie Zindagi Aagaie"
+          ]
+        },
+        {
+          "stanzaNumber": 6,
+          "lines": [
+            "Maut Inke Muhibbhon Ko Aati Nahi,",
+            "Aa Bhi Jaaie To Phir Bach Ke Jaati Nahi",
+            "Maut Ka Khatar Maut Se Kya Hai Dar,",
+            "Is Se Bach Na Bhi Kya Aagai Aagai"
+          ]
+        },
+        {
+          "stanzaNumber": 7,
+          "lines": [
+            "Jub Khuda Ko Pukara Ali (A.s.) Aagaie,",
+            "Jub Ali (A.s.) Aagaie Zindagi Aagaie"
+          ]
+        },
+        {
+          "stanzaNumber": 8,
+          "lines": [
+            "Teri Masnad Pe Gairon Ko Bithla diya,",
+            "Warise Mustafa Mazhar E Kibriya",
+            "Tu Ali (A.s.) O Wasi O Wali (A.s.) Hi Raha,",
+            "Manzilat Me Teri Kya Kami Aagaie"
+          ]
+        },
+        {
+          "stanzaNumber": 9,
+          "lines": [
+            "Jub Khuda Ko Pukara Ali (A.s.) Aagaie,",
+            "Jub Ali (A.s.) Aagaie Zindagi Aagaie"
+          ]
+        },
+        {
+          "stanzaNumber": 10,
+          "lines": [
+            "Hum Ke Sarsar Ishk O Tawalla Me The,",
+            "Jaante Hi Na The Nafraton Dushmani",
+            "Yeh Tabarrah Bhi Wallah Kya Cheez Hai,",
+            "Hum Ko Agiyar Se Dushmani Aagaie"
+          ]
+        },
+        {
+          "stanzaNumber": 11,
+          "lines": [
+            "Jub Khuda Ko Pukara Ali (A.s.) Aagaie,",
+            "Jub Ali (A.s.) Aagaie Zindagi Aagaie"
+          ]
+        },
+        {
+          "stanzaNumber": 12,
+          "lines": [
+            "Maslak E Ishk Me Maangna Aaib Hai,",
+            "Mai Bhi Khamoosh Hun Woh Bhi Khamosh Hai",
+            "Unko Sub Hai Khabar Isliye Chup Hun Mai,",
+            "Kya Hua Aankh Me Gar Nami Aagaie"
+          ]
+        },
+        {
+          "stanzaNumber": 13,
+          "lines": [
+            "Jub Khuda Ko Pukara Ali (A.s.) Aagaie,",
+            "Jub Ali (A.s.) Aagaie Zindagi Aagaie"
+          ]
+        },
+        {
+          "stanzaNumber": 14,
+          "lines": [
+            "Khums Dena Mawaddat Ki Ek Shart Hai,",
+            "Aur Na Dena Bhi Misle Fidak Hai Gunah",
+            "Hak Ke Saadat Zehra (S.a.) Ke Makrrooz Se,",
+            "Jub Tabarra Suna To Hasi Aagai"
+          ]
+        },
+        {
+          "stanzaNumber": 15,
+          "lines": [
+            "Jub Khuda Ko Pukara Ali (A.s.) Aagaie,",
+            "Jub Ali (A.s.) Aagaie Zindagi Aagaie"
+          ]
+        },
+        {
+          "stanzaNumber": 16,
+          "lines": [
+            "Kyun Na Roie Woh Kismat Ko Apni Sada,",
+            "Jin Ka Pura Mukddar Hai Lanat Zada",
+            "Jin Ki Kismat Me Apne Hi Aamal Se",
+            "Binte Ahmad (S.a.w.w.) Ki Naarazgi Aa Gai"
+          ]
+        },
+        {
+          "stanzaNumber": 17,
+          "lines": [
+            "Jub Khuda Ko Pukara Ali (A.s.) Aagaie,",
+            "Jub Ali (A.s.) Aagaie Zindagi Aagaie"
+          ]
+        },
+        {
+          "stanzaNumber": 18,
+          "lines": [
+            "Sura E Aale Imran Bhi Hai Gawah,",
+            "Misle Kausar Hui Aal Unko Ata",
+            "Woh Jo Kehte The Abtar Nabi Ko Mere",
+            "Unki Kismat Me Hi Abtari Aagai"
+          ]
+        },
+        {
+          "stanzaNumber": 19,
+          "lines": [
+            "Jub Khuda Ko Pukara Ali (A.s.) Aagaie,",
+            "Jub Ali (A.s.) Aagaie Zindagi Aagaie"
+          ]
+        },
+        {
+          "stanzaNumber": 20,
+          "lines": [
+            "Ishk E Haidar Me Phirte The Shaam O Sahar,",
+            "Unke Maddah Hai Sare Jin O Bashar",
+            "Unki Aawargi Ka Safar Dekh Kar,",
+            "Zahn Me Fikr E Aawargi Aagai"
+          ]
+        },
+        {
+          "stanzaNumber": 21,
+          "lines": [
+            "Jub Khuda Ko Pukara Ali (A.s.) Aagaie,",
+            "Jub Ali (A.s.) Aagaie Zindagi Aagaie"
+          ]
+        },
+        {
+          "stanzaNumber": 22,
+          "lines": [
+            "Shairi Ki Sharait Bata Bhi Gaie",
+            "Aur Mai E Ishk E Haidar Pila Bhi Gaie",
+            "Sibte Jafar Mai Kurban E Ishk Ke",
+            "Ibne Jaafar Ko Bhi Shairi Aagai"
+          ]
+        },
+        {
+          "stanzaNumber": 23,
+          "lines": [
+            "Jub Khuda Ko Pukara Ali (A.s.) Aagaie,",
+            "Jub Ali (A.s.) Aagaie Zindagi Aagaie"
+          ]
+        }
+      ],
+      "year": null,
+      "isPublic": false,
+      "author": "69f636b9fe15f25a4908869c",
+      "poet": null,
+      "shayars": [],
+      "reciters": [],
+      "tags": [],
+      "referenceAudio": {
+        "url": "https://www.youtube.com/watch?v=Bq4N2yuNjvs",
+        "sourceType": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=Bq4N2yuNjvs",
+        "durationMs": 524000,
+        "extension": "",
+        "uploadedAt": "2026-12-22T10:56:09.246Z"
+      },
+      "_review": {
+        "lyricsSource": "https://voiceofkarbalaemualla.blogspot.com/2021/07/mir-hasan-mir-manqabat-lyrics-jab-khuda.html",
+        "lyricsSourceSite": "voiceofkarbala",
+        "reciter": "Mir Hasan Mir",
+        "shayar": null,
+        "youtubeTitle": "Mir Hasan Mir | Jab Khuda Ko Pukara Ali aa gaye | New Manqabat 2013-14 [HD]",
+        "youtubeChannel": "Mir Hasan Mir",
+        "youtubeVideoId": "Bq4N2yuNjvs",
+        "scraperNotes": "no shayar"
+      }
+    },
+    {
+      "title": "Abbas Meere Karwan",
+      "category": "qasida",
+      "content": [
+        {
+          "stanzaNumber": 1,
+          "lines": [
+            "YASRAB SE SUWE KARBALA, IK KARWAAN RUKHSAT HUWA",
+            "SAR PE ALAM SAAYA FIGHAN, GHAZI(A.S) KI AATI HAI SADA",
+            "PEHLA SAFAR ZAINAB(S.A) KA HAI, SUNSAAN KARDO RAASTA",
+            "KAAREWAAN, ABBAS(A.S) MEER-E-KARWAAN"
+          ]
+        },
+        {
+          "stanzaNumber": 2,
+          "lines": [
+            "KYA SHAAN HE KYA DAB DABA, KYA LOG HEIN QURAANUMA",
+            "SALLE ALA SALE ALA AYAAT KA HE QAAFLA, MASHKO ALAM INKA NISHAAN",
+            "ABBAS(A.S) MEERE KARWAAN, KAAREWAAN, ABBAS(A.S) MEER-E-KARWAAN",
+            "ALLAH(J.J) KE PYAARE HEIN YE, AALE NABI(S.A.W.W) SAARE HEIN YE"
+          ]
+        },
+        {
+          "stanzaNumber": 3,
+          "lines": [
+            "QURAN KE PARE HEIN YE, KAUNAIN KE TARE HEIN YE",
+            "ZERE QADAM HE ASMAAN, ABBAS(A.S) MEERE KARWAAN",
+            "KAAREWAAN, ABBAS(A.S) MEER-E-KARWAAN",
+            "KOI SHABIH-E-MUSTAFA(S,A.W.W), KOI HASSAN(A.S) KA DILRUBA"
+          ]
+        },
+        {
+          "stanzaNumber": 4,
+          "lines": [
+            "HAI KOI AKS-E-SAYYEDA(S.A), SHABBIR(A.S) KA YE QAAFILA",
+            "THAAME ALAM JO HAI JAWAAN, ABBAS(A.S) MEERE KARWAAN",
+            "KAAREWAAN, ABBAS(A.S) MEER-E-KARWAAN",
+            "YASRIB SE TABA KARBALA, HAR DIN TAWAAFE KAAFILA"
+          ]
+        },
+        {
+          "stanzaNumber": 5,
+          "lines": [
+            "ABBAS(A.S) KARTA HI RAHA, PARDE KA ZIMMEDAAR THA",
+            "YUN MUTMAIN THI BIBIYAAN(SA.), ABBAS(A.S) MEERE KARWAAN",
+            "KAAREWAAN, ABBAS(A.S) MEER-E-KARWAAN",
+            "ABBAS(A.S) WOH KIRDAAR HE, BA’ADE ALI(A.S) SALAAR HAI"
+          ]
+        },
+        {
+          "stanzaNumber": 6,
+          "lines": [
+            "AYSA ALAM BARDAAR HAI, MAYDAN MEIN BE TALWAR HE",
+            "PHIR BHI ALAM KA PAASBAAN, ABBAS(A.S) MEERE KARWAAN",
+            "KAAREWAAN, ABBAS(A.S) MEER-E-KARWAAN",
+            "LO AGAYA USKA ALAM, GHAZI(A.S) JISE KEHTE HEIN HUM"
+          ]
+        },
+        {
+          "stanzaNumber": 7,
+          "lines": [
+            "KEHTE CHALO YE DAMBADAM, ABBAS(A.S) MEER-E-LASHKARAM",
+            "BABUL HAWAAIJ MEHRABAAN, ABBAS(A.S) MEERE KARWAAN",
+            "KAAREWAAN, ABBAS(A.S) MEER-E-KARWAAN",
+            "JAB SHAAM POHONCHA QAFLA, KHUTBA YE ZAINAB(A.S) NE DIYA"
+          ]
+        },
+        {
+          "stanzaNumber": 8,
+          "lines": [
+            "SUNLE YE QAUM-E-ASHKIYA(L.A), HUM HEIN BINA-E-LAILAAH",
+            "KASHTI HE DEE(N) HUM BAADBAA(N), ABBAS(A.S) MEERE KARWAAN",
+            "KAAREWAAN, ABBAS MEER-E-KARWAAN",
+            "THA HASHR MEIN MOLA ALI(A.S), YE “SARWAR-O-REHAN” BHI"
+          ]
+        },
+        {
+          "stanzaNumber": 9,
+          "lines": [
+            "NAZRE KARAM SE AAPKI, RAKHTE HEIN UMMEED-E-QAWI",
+            "NAWHON SE DENGE YE BAYAAN, ABBAS(A.S) MEERE KARWAAN",
+            "KAAREWAAN, ABBAS(A.S) MEER-E-KARWAAN"
+          ]
+        }
+      ],
+      "year": null,
+      "isPublic": false,
+      "author": "69f636b9fe15f25a4908869c",
+      "poet": null,
+      "shayars": [],
+      "reciters": [],
+      "tags": [],
+      "referenceAudio": {
+        "url": "https://www.youtube.com/watch?v=Y80k-mgyH00",
+        "sourceType": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=Y80k-mgyH00",
+        "durationMs": 359000,
+        "extension": "",
+        "uploadedAt": "2026-12-22T10:56:09.246Z"
+      },
+      "_review": {
+        "lyricsSource": "https://voiceofkarbalaemualla.blogspot.com/2021/08/abbas-meere-karwan-lyrics.html",
+        "lyricsSourceSite": "voiceofkarbala",
+        "reciter": null,
+        "shayar": null,
+        "youtubeTitle": "Nadeem Sarwar | Abbas Meer e Karwan | 2007",
+        "youtubeChannel": "Nadeem Sarwar",
+        "youtubeVideoId": "Y80k-mgyH00",
+        "scraperNotes": "no shayar; no reciter; category guessed"
+      }
+    },
+    {
+      "title": "Hum garibon ka faqat hai aasra maula raza. (a.s.)",
+      "category": "qasida",
+      "content": [
+        {
+          "stanzaNumber": 1,
+          "lines": [
+            "Hum garibon ka faqat hai aasra maula raza. (a.s.)"
+          ]
+        },
+        {
+          "stanzaNumber": 2,
+          "lines": [
+            "Likh rahaa hoon my qaseeda aapka maula Raza",
+            "Mushkilo ko taaldo mushkil kusha maula Raza",
+            "Jab sajaayi koi mehfil aapki Maula Raza",
+            "Mera Ghar bhi misl e Jannat bangaya maula Raza",
+            "Jo mareez e laadawaa hai sabko dey deejey shifaa",
+            "Darr pey aakar maangtey hai hum dua maula Raza",
+            "Rizq rozii kaamiyaabi Deen dunya aur shifaa",
+            "Aapke darbaar se sab Kuch milaa maula Raza",
+            "Saari dunya ke ameero ko paseena aagaya",
+            "Dekhkar Mash'had mey rauza aapka maula Raza",
+            "Har azadar e Husain ibn e Ali ke waastey",
+            "raat din rehta Hai tera darr khulaa maula Raza",
+            "Baab e toosii se gaya andar to dil kehney lagaa",
+            "Ye jinaa hai yaa ke rauza aapka maula Raza",
+            "Husn par uskey zuleyqa kyu na gash khaatii bhalaa",
+            "Husn e yousuf asl hai sadqa tera maula Raza",
+            "Jabke kun kehney se hi jaan aagayi hai Sher mey",
+            "Kyu kahuu na aapko sher e qudaa Maula Raza ?",
+            "Har ghadi mehwey ziyaarat sirf insaa'n hi nahi",
+            "Aapke rauzey pey hai sab ambiyaa maula Raza",
+            "Inka waaris aaj bhi pardey mey hai to kyu kahey ?",
+            "Hum garibon ka \"faqat\" hai aasra maula Raza",
+            "Hashr ke maidaan se kyu ho pareyshaa'n shekh ji",
+            "Kya wahaa zaamin nahii Hai aapka maula Raza ?",
+            "Muntazir \"Gaazi ki Maa\" hai aapka darr choomley",
+            "Jald unko ye sharaf kardo ataa Maula Raza",
+            "-Az Qalam e \"GAAZI\""
+          ]
+        }
+      ],
+      "year": null,
+      "isPublic": false,
+      "author": "69f636b9fe15f25a4908869c",
+      "poet": null,
+      "shayars": [],
+      "reciters": [],
+      "tags": [],
+      "referenceAudio": {
+        "url": "https://www.youtube.com/watch?v=MhK48WmlIOo",
+        "sourceType": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=MhK48WmlIOo",
+        "durationMs": 512000,
+        "extension": "",
+        "uploadedAt": "2026-12-22T10:56:09.246Z"
+      },
+      "_review": {
+        "lyricsSource": "https://voiceofkarbalaemualla.blogspot.com/2022/10/hum-garibon-ka-faqat-hai-aasra-maula.html",
+        "lyricsSourceSite": "voiceofkarbala",
+        "reciter": null,
+        "shayar": null,
+        "youtubeTitle": "Munajat  1 tera shara hi faqat sath hai maula",
+        "youtubeChannel": "Sohail ahemad Kareem shaikh",
+        "youtubeVideoId": "MhK48WmlIOo",
+        "scraperNotes": "no shayar; no reciter; category guessed"
+      }
+    }
+  ]
+}

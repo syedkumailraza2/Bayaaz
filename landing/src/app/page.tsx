@@ -4,6 +4,7 @@ import Image from "next/image";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Splash from "@/components/Splash";
+import HomeAuthRedirect from "@/components/HomeAuthRedirect";
 import { softwareApplicationJsonLd } from "@/lib/seo";
 import { formatCount, getSiteStats } from "@/lib/api";
 
@@ -38,6 +39,8 @@ export default async function Home() {
           __html: JSON.stringify(softwareApplicationJsonLd()),
         }}
       />
+      <HomeAuthRedirect />
+      <div className="home-landing-content">
       <Splash />
       <Nav />
 
@@ -68,10 +71,10 @@ export default async function Home() {
             </p>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mt-1">
               <a
-                href="#get-started"
+                href="/login?mode=signup"
                 className="bg-primary text-on-primary px-6 py-3 rounded-xl text-base font-semibold flex items-center justify-center gap-2 group hover:shadow-lg transition-all"
               >
-                Get the app{" "}
+                Start for free{" "}
                 <span className="group-hover:translate-x-1 transition-transform">
                   →
                 </span>
@@ -277,7 +280,6 @@ export default async function Home() {
                 quote:
                   "Finally, a tool that respects the weight of the words. The sync feature is a game-changer for our majalis.",
                 name: "A. Rizvi",
-                role: "Lead Zakir, London",
                 initials: "AR",
                 bg: "bg-secondary",
                 text: "text-white",
@@ -286,7 +288,6 @@ export default async function Home() {
                 quote:
                   "The bento-style organization makes managing over 500 poems feel like a breeze. Minimalist yet powerful.",
                 name: "S. Bilgrami",
-                role: "Poetry Archivist",
                 initials: "SB",
                 bg: "bg-primary",
                 text: "text-white",
@@ -295,7 +296,6 @@ export default async function Home() {
                 quote:
                   "The real-time scoring helped me master the cadence of Mir Anis's marsiyas. Indispensable for practice.",
                 name: "Z. Naqvi",
-                role: "Classical Reciter",
                 initials: "ZN",
                 bg: "bg-secondary-fixed-dim",
                 text: "text-primary",
@@ -319,9 +319,6 @@ export default async function Home() {
                   </div>
                   <div>
                     <p className="text-sm font-semibold">{t.name}</p>
-                    <p className="font-mono text-[10px] text-outline uppercase tracking-widest">
-                      {t.role}
-                    </p>
                   </div>
                 </div>
               </div>
@@ -403,6 +400,7 @@ export default async function Home() {
       </section>
 
       <Footer />
+      </div>
     </>
   );
 }

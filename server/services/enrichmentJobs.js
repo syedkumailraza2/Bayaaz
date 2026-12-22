@@ -10,7 +10,7 @@ async function execute(jobId) {
   if (active.has(String(jobId))) return;
   active.add(String(jobId));
   const now = new Date();
-  const job = await Job.findOneAndUpdate({ _id: jobId, $or: [{ status: 'queued' }, { status: 'running', lockUntil: { $lt: now } }] }, { $set: { status: 'running', workerId, lockUntil: new Date(Date.now() + leaseMs), startedAt: now, heartbeatAt: now } }, { new: true });
+  const job = await Job.findOneAndUpdate({ _id: jobId, $or: [{ status: 'queued' }, { status: 'running', lockUntil: { $lt: now } }] }, { $set: { status: 'running', workerId, lockUntil: new Date(Date.now() + leaseMs), startedAt: now, heartbeatAt: now } }, { returnDocument: 'after' });
   if (!job) { active.delete(String(jobId)); return; }
   try {
     let ids = job.ids.length ? job.ids.map(String) : undefined;
@@ -23,7 +23,7 @@ async function execute(jobId) {
       if (perRecord) {
         for (const id of ids) { try { if (step === 'scan') result = await pipeline.scan([id]); else if (step === 'generate-metadata') result = await pipeline.enrich([id]); else result = await pipeline.findVideos([id]); job.lastProcessedId = id; job.processed += 1; if (!result?.processed && step !== 'scan' && !job.failedIds.some(existing => String(existing) === String(id))) job.failedIds.push(id); job.heartbeatAt = new Date(); job.lockUntil = new Date(Date.now() + leaseMs); await job.save(); } catch (err) { if (!job.failedIds.some(existing => String(existing) === String(id))) job.failedIds.push(id); job.error = err.message; job.heartbeatAt = new Date(); job.lockUntil = new Date(Date.now() + leaseMs); await job.save(); } }
       } else if (step === 'scan') result = await pipeline.scan(ids);
-      else if (step === 'detect-duplicates') result = await pipeline.detectDuplicates();
+      else if (step === 'detect-duplicates') result = await pipeline.detectDuplicates(ids);
       job.processed = Math.max(job.processed, result?.processed || ids?.length || 0); job.total = Math.max(job.total, ids?.length || 0); job.heartbeatAt = new Date(); job.lockUntil = new Date(Date.now() + leaseMs); await job.save();
     }
     job.status = 'completed'; job.completedAt = new Date(); job.currentStage = null; job.lockUntil = null; await job.save();

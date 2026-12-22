@@ -82,7 +82,7 @@ async function normalizeKalaam(kalaam) {
   const title = normalize(kalaam.title);
   const lyrics = normalize([textOf(kalaam.content), textOf(kalaam.contentUrdu), textOf(kalaam.contentHindi)].filter(Boolean).join('\n'));
   const detected = detectLanguage(kalaam.title, textOf(kalaam.content));
-  return Enrichment.findOneAndUpdate({ kalaam: kalaam._id }, { $set: { normalizedTitle: title, normalizedLyrics: lyrics, language: detected.language, script: detected.script, isTransliteration: detected.isTransliteration, detectionConfidence: detected.confidence, detectionSource: 'heuristic', normalizedAt: new Date(), 'processing.stage': 'normalized' }, $setOnInsert: { kalaam: kalaam._id, status: 'pending' } }, { upsert: true, new: true });
+  return Enrichment.findOneAndUpdate({ kalaam: kalaam._id }, { $set: { normalizedTitle: title, normalizedLyrics: lyrics, language: detected.language, script: detected.script, isTransliteration: detected.isTransliteration, detectionConfidence: detected.confidence, detectionSource: 'heuristic', normalizedAt: new Date(), 'processing.stage': 'normalized' }, $setOnInsert: { kalaam: kalaam._id, status: 'pending' } }, { upsert: true, returnDocument: 'after' });
 }
 
 async function scan(ids) {
@@ -91,8 +91,10 @@ async function scan(ids) {
   return { processed: docs.length };
 }
 
-async function detectDuplicates() {
-  const rows = await Enrichment.find({ normalizedAt: { $exists: true } }).lean();
+async function detectDuplicates(ids) {
+  const filter = { normalizedAt: { $exists: true } };
+  if (ids?.length) filter.kalaam = { $in: ids };
+  const rows = await Enrichment.find(filter).lean();
   // Block candidates before fuzzy comparison. This keeps the scan practical for
   // thousands of records while retaining exact/formatting matches and likely
   // multilingual pairs with similarly-sized lyrics.

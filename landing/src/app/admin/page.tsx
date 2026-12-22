@@ -144,12 +144,15 @@ function KalaamTable() {
                       type="button"
                       disabled={busyId === k._id}
                       onClick={() => onToggle(k)}
-                      className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
-                        k.isPublic ? "bg-[#E8F3EE] text-[#054A29]" : "bg-surface-container text-on-surface-variant"
-                      }`}
-                      title="Toggle public / private"
+                      role="switch"
+                      aria-checked={k.isPublic}
+                      className="inline-flex items-center gap-2 text-xs font-semibold"
+                      title={k.isPublic ? "Hide this kalaam" : "Unhide this kalaam"}
                     >
-                      {k.isPublic ? "Public" : "Private"}
+                      <span className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${k.isPublic ? "bg-primary" : "bg-outline-variant"}`}>
+                        <span className={`h-4 w-4 rounded-full bg-white shadow-sm transition-transform ${k.isPublic ? "translate-x-4" : "translate-x-0.5"}`} />
+                      </span>
+                      <span>{k.isPublic ? "Visible" : "Hidden"}</span>
                     </button>
                   </td>
                   <td className="p-3 text-right whitespace-nowrap space-x-3">

@@ -4,7 +4,7 @@ export type VideoSuggestion = { videoId: string; title: string; channelName: str
 export type Enrichment = { _id: string; kalaam: { _id: string; title: string; category: string; tags?: string[]; referenceAudio?: unknown }; status: string; language?: string; script?: string; detectionConfidence?: number; suggestions?: Record<string, unknown>; videoSuggestions?: VideoSuggestion[] };
 export type EnrichmentPage = { items: Enrichment[]; page: number; total: number; hasMore: boolean };
 export const enrichmentOverview = () => apiFetch<Record<string, unknown>>("/admin/content-enrichment/overview");
-export const enrichmentItems = (params: { page?: number; status?: string } = {}) => { const q = new URLSearchParams({ page: String(params.page ?? 1), limit: "50" }); if (params.status) q.set("status", params.status); return apiFetch<EnrichmentPage>(`/admin/content-enrichment/items?${q}`); };
+export const enrichmentItems = (params: { page?: number; limit?: number; status?: string } = {}) => { const q = new URLSearchParams({ page: String(params.page ?? 1), limit: String(params.limit ?? 25) }); if (params.status) q.set("status", params.status); return apiFetch<EnrichmentPage>(`/admin/content-enrichment/items?${q}`); };
 export const runEnrichment = (stage: string, ids?: string[]) => apiFetch<Record<string, unknown>>(`/admin/content-enrichment/${stage}`, { method: "POST", body: JSON.stringify({ ids }) });
 export const approveEnrichment = (id: string, metadata?: Record<string, unknown>) => apiFetch<Enrichment>(`/admin/content-enrichment/${id}/approve`, { method: "PATCH", body: JSON.stringify({ metadata }) });
 export const rejectEnrichment = (id: string) => apiFetch<Enrichment>(`/admin/content-enrichment/${id}/reject`, { method: "PATCH" });

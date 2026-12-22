@@ -231,13 +231,15 @@ router.get('/stats', async (req, res) => {
 });
 
 // GET /api/kalaams/admin/all — admin-only list incl. private kalaams.
-// Same query params as the public feed (q, tag, category, page, limit).
+// The admin work queue is limited to Kalaams with a YouTube or uploaded video
+// reference; audio-only and media-less Kalaams are intentionally hidden here.
 router.get('/admin/all', auth, requireAdmin, async (req, res) => {
   try {
     const { q, tag, category, page: pageRaw = '1', limit: limitRaw = '50' } = req.query;
     const page = Math.max(1, parseInt(pageRaw, 10) || 1);
     const limit = Math.min(100, Math.max(1, parseInt(limitRaw, 10) || 50));
     const filter = buildFilter({ q, tag, category }, { includePrivate: true });
+    filter['referenceAudio.sourceType'] = { $in: ['youtube', 'video_file'] };
     const [items, total] = await Promise.all([
       Kalaam.find(filter)
         .select('-contentUrdu -contentHindi')
@@ -389,7 +391,7 @@ router.post('/:id/view', async (req, res) => {
     const bumped = await Kalaam.findOneAndUpdate(
       { _id: req.params.id, ...notYet },
       { $addToSet: add, $inc: { reads: 1 } },
-      { new: true, select: 'reads', keepCache: true },
+      { returnDocument: 'after', select: 'reads', keepCache: true },
     );
     if (bumped) {
       kalaamCache.patchReads(bumped._id, bumped.reads);
@@ -401,7 +403,7 @@ router.post('/:id/view', async (req, res) => {
     const existing = await Kalaam.findByIdAndUpdate(
       req.params.id,
       { $addToSet: add },
-      { new: true, select: 'reads', keepCache: true },
+      { returnDocument: 'after', select: 'reads', keepCache: true },
     );
     if (!existing) return res.status(404).json({ message: 'Not found' });
     return res.json({ reads: existing.reads || 0 });
