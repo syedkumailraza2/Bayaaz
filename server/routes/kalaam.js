@@ -68,9 +68,12 @@ const loadSavedSet = async (userId) => {
 const canManage = async (kalaam, userId) =>
   kalaam.author.toString() === userId || (await isAdmin(userId));
 
-// Shared filter for the public feed and the admin list.
+// Public website content is limited to public Kalaams with a playable video
+// reference. The admin list intentionally does not use this restriction.
+const PUBLIC_VIDEO_FILTER = { 'referenceAudio.sourceType': { $in: ['youtube', 'video_file'] } };
+
 const buildFilter = ({ q, tag, category }, { includePrivate = false } = {}) => {
-  const filter = includePrivate ? {} : { isPublic: true };
+  const filter = includePrivate ? {} : { isPublic: true, ...PUBLIC_VIDEO_FILTER };
   if (category) filter.category = category;
   if (tag) filter.tags = tag;
   if (q && q.trim()) {
@@ -163,7 +166,7 @@ router.get('/', async (req, res) => {
 router.get('/index', async (req, res) => {
   try {
     const out = await kalaamCache.remember(kalaamCache.index, 'all', async () => {
-      const items = await Kalaam.find({ isPublic: true })
+      const items = await Kalaam.find({ isPublic: true, ...PUBLIC_VIDEO_FILTER })
         .select('title category year poet shayars reciters updatedAt')
         .sort({ updatedAt: -1 })
         .lean();
@@ -216,9 +219,9 @@ router.get('/stats', async (req, res) => {
     const out = await kalaamCache.remember(kalaamCache.stats, 'all', async () => {
       // Poets / reciters = distinct People on public kalaams (not app users).
       const [kalaams, poets, reciters, majalis] = await Promise.all([
-        Kalaam.countDocuments({ isPublic: true }),
-        Kalaam.distinct('shayars.person', { isPublic: true }),
-        Kalaam.distinct('reciters.person', { isPublic: true }),
+        Kalaam.countDocuments({ isPublic: true, ...PUBLIC_VIDEO_FILTER }),
+        Kalaam.distinct('shayars.person', { isPublic: true, ...PUBLIC_VIDEO_FILTER }),
+        Kalaam.distinct('reciters.person', { isPublic: true, ...PUBLIC_VIDEO_FILTER }),
         Session.estimatedDocumentCount(),
       ]);
       return { kalaams, poets: poets.length, reciters: reciters.length, majalis };
@@ -231,15 +234,14 @@ router.get('/stats', async (req, res) => {
 });
 
 // GET /api/kalaams/admin/all — admin-only list incl. private kalaams.
-// The admin work queue is limited to Kalaams with a YouTube or uploaded video
-// reference; audio-only and media-less Kalaams are intentionally hidden here.
+// The admin list includes every Kalaam, including private, audio-only, and
+// media-less records. Public filtering belongs to the public endpoints above.
 router.get('/admin/all', auth, requireAdmin, async (req, res) => {
   try {
     const { q, tag, category, page: pageRaw = '1', limit: limitRaw = '50' } = req.query;
     const page = Math.max(1, parseInt(pageRaw, 10) || 1);
     const limit = Math.min(100, Math.max(1, parseInt(limitRaw, 10) || 50));
     const filter = buildFilter({ q, tag, category }, { includePrivate: true });
-    filter['referenceAudio.sourceType'] = { $in: ['youtube', 'video_file'] };
     const [items, total] = await Promise.all([
       Kalaam.find(filter)
         .select('-contentUrdu -contentHindi')
@@ -455,7 +457,8 @@ router.get('/:id', async (req, res) => {
       kalaamCache.remember(kalaamCache.detail, id, async () => {
         if (!mongoose.isValidObjectId(id)) return null;
         const doc = await Kalaam.findById(id).select('+anonLikes').populate('author', 'name avatar').lean();
-        return doc && doc.isPublic !== false ? doc : doc ? { _private: doc } : null;
+        const hasReferenceVideo = doc && ['youtube', 'video_file'].includes(doc.referenceAudio?.sourceType);
+        return doc && doc.isPublic !== false && hasReferenceVideo ? doc : doc ? { _private: doc } : null;
       }),
       loadSavedSet(userId),
     ]);
